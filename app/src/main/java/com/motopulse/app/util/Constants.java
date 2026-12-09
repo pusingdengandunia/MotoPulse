@@ -29,7 +29,16 @@ public final class Constants {
 
     public static final int HEALTH_CRITICAL_THRESHOLD_PERCENT = 20;
     public static final int HEALTH_GOOD_THRESHOLD_PERCENT = 50;
+    public static final String GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
+    public static final String GEMINI_HEALTH_INSTRUCTION =
+            "Kamu adalah asisten perawatan sepeda motor. Berdasarkan data berikut, hitung persentase kesehatan setiap komponen memakai rumus: kesehatan = 100 dikurangi (jarak sejak servis dibagi interval dikali 100), dibatasi 0 sampai 100. Gunakan interval yang diberikan. Balas HANYA dengan JSON valid sesuai skema, tanpa teks lain, tanpa markdown.";
+    public static final String GEMINI_HEALTH_SCHEMA_INSTRUCTION =
+            "Skema: {\"components\":[{\"name\":\"Oli Mesin\",\"health_percent\":26,\"remaining_km\":650,\"status\":\"warning\",\"advice\":\"string singkat\"}],\"summary\":\"maksimal 3 kalimat\"}. "
+            + "Sertakan tepat satu entri untuk Oli Mesin, Kampas Rem, {drive}, dan Ban. Bulatkan health_percent ke integer terdekat. "
+            + "Sisa km minimal nol. Status good jika di atas 50, warning jika 20 sampai 50, critical jika di bawah 20. "
+            + "Gunakan bahasa Indonesia. Untuk Ban, sebut usia dan kedalaman alur pada advice.";
     public static final String GEMINI_MODEL = "gemini-3.8-flash";
+    public static final String GEMINI_THINKING_LEVEL = "low";
     public static final double GEMINI_TEMPERATURE = 0.2;
     public static final String GEMINI_RESPONSE_MIME_TYPE = "application/json";
     public static final long GEMINI_TIMEOUT_MILLIS = 10_000;

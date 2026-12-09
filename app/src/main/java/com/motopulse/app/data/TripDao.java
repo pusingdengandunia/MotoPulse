@@ -21,6 +21,9 @@ public interface TripDao {
     @Query("SELECT * FROM trips WHERE id = :id")
     Trip loadTrip(long id);
 
+    @Query("SELECT COALESCE(MAX(id), 0) FROM trips WHERE status = 'FINISHED'")
+    long latestFinishedId();
+
     @Query("SELECT * FROM trips WHERE status IN ('ACTIVE', 'PAUSED') ORDER BY id DESC LIMIT 1")
     Trip loadUnfinished();
 

@@ -56,6 +56,9 @@ public final class TripOverviewFragment extends Fragment {
         binding.timeCard.setVisibility(summary ? View.GONE : View.VISIBLE);
         binding.deleteTrip.setVisibility(summary ? View.GONE : View.VISIBLE);
         binding.deleteTrip.setEnabled(false);
+        if (summary) {
+            observeAnalysis(id, nav);
+        }
         binding.routeFrame.getLayoutParams().height = getResources().getDimensionPixelSize(
                 summary ? R.dimen.trip_route_preview_height : R.dimen.trip_route_detail_height);
 
@@ -98,6 +101,32 @@ public final class TripOverviewFragment extends Fragment {
                     binding.deleteTrip.setEnabled(false);
                     model.delete(id);
                 }).show());
+    }
+
+    private void observeAnalysis(long id, NavController nav) {
+        HealthViewModel model = new ViewModelProvider(this).get(HealthViewModel.class);
+        var analysis = model.analysis(id);
+        var running = model.running(id);
+        Runnable render = () -> {
+            var result = analysis.getValue();
+            boolean loading = Boolean.TRUE.equals(running.getValue());
+            boolean failed = !loading && (result == null || result.fallback);
+            binding.analysisProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
+            binding.analysisRetry.setVisibility(failed ? View.VISIBLE : View.GONE);
+            if (loading || failed) {
+                binding.analysisText.setText(loading ? R.string.health_loading
+                        : result == null ? R.string.health_unavailable : R.string.health_fallback);
+            } else {
+                binding.analysisText.setText(result.summary);
+            }
+        };
+        model.analyze(id, false);
+        analysis.observe(getViewLifecycleOwner(), ignored -> render.run());
+        running.observe(getViewLifecycleOwner(), ignored -> render.run());
+        binding.analysisRetry.setOnClickListener(button -> model.analyze(id, true));
+        binding.analysisDashboard.setOnClickListener(button -> nav.navigate(R.id.healthFragment, null,
+                new NavOptions.Builder().setPopUpTo(R.id.tripSummaryFragment, true)
+                        .setLaunchSingleTop(true).build()));
     }
 
     @Override

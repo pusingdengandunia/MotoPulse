@@ -24,6 +24,7 @@ import com.motopulse.app.data.TrackPoint;
 import com.motopulse.app.data.TrackingLocationSource;
 import com.motopulse.app.data.Trip;
 import com.motopulse.app.data.TripRepository;
+import com.motopulse.app.data.HealthRepository;
 import com.motopulse.app.domain.GpsPointFilter;
 import com.motopulse.app.domain.TripClock;
 import com.motopulse.app.domain.TripDistance;
@@ -330,6 +331,7 @@ public final class TripRecordingService extends Service {
         if (odometer == null) {
             end(TripRuntime::failed);
         } else {
+            HealthRepository.getInstance(this).analyzeFinishedTrip(finalTrip.id);
             Log.i(LOG_TAG, "event=finish tripId=" + finalTrip.id);
             end(() -> TripRuntime.completed(finalTrip.id, odometer));
         }

@@ -8,9 +8,11 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 @Database(
-        entities = {Motorcycle.class, ServiceRecord.class, Trip.class, TrackPoint.class, ComponentState.class},
-        version = 3,
-        autoMigrations = {@AutoMigration(from = 1, to = 2), @AutoMigration(from = 2, to = 3)}
+        entities = {Motorcycle.class, ServiceRecord.class, Trip.class, TrackPoint.class, ComponentState.class,
+                HealthAnalysis.class},
+        version = 4,
+        autoMigrations = {@AutoMigration(from = 1, to = 2), @AutoMigration(from = 2, to = 3),
+                @AutoMigration(from = 3, to = 4)}
 )
 public abstract class MotoPulseDatabase extends RoomDatabase {
     private static MotoPulseDatabase instance;

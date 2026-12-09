@@ -19,6 +19,8 @@ android {
         versionName = '0.1.0'
         testInstrumentationRunner 'com.motopulse.app.test.TripScenarioInstrumentation'
         manifestPlaceholders['MAPS_API_KEY'] = localProperties.getProperty('MAPS_API_KEY', '').trim()
+        def geminiKey = localProperties.getProperty('GEMINI_API_KEY', '').trim()
+        buildConfigField 'String', 'GEMINI_API_KEY', groovy.json.JsonOutput.toJson(geminiKey)
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments += ['room.schemaLocation': "$projectDir/schemas"]
@@ -31,8 +33,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    testOptions.unitTests.includeAndroidResources = true
+
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -44,6 +49,8 @@ dependencies {
     implementation 'androidx.navigation:navigation-ui:2.9.8'
     implementation 'androidx.room:room-runtime:2.8.5'
     annotationProcessor 'androidx.room:room-compiler:2.8.5'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.13.2'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.16.1'
 }

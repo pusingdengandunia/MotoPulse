@@ -54,6 +54,9 @@ public final class GarageRepository {
                 records.add(new ServiceRecord(0, day, component, motorcycle.currentOdometerKm));
             }
             dao.insertServiceRecords(records);
+            for (Component component : components) {
+                database.componentStateDao().clear(component);
+            }
             return ServiceResult.SAVED;
         });
     }

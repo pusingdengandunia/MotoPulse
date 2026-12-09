@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_title">Kesehatan Komponen</string>
+    <string name="health_odometer">Odometer</string>
+    <string name="health_no_profile">Isi profil motor lewat Garage untuk melihat kesehatan komponen.</string>
+    <string name="health_ai_advice">Saran Mekanik AI</string>
+    <string name="health_waiting">Saran tersedia setelah perjalanan selesai dianalisis.</string>
+    <string name="health_loading">Menganalisis dengan AI…</string>
+    <string name="health_fallback">Analisis AI belum tersedia. Perkiraan lokal ditampilkan.</string>
+    <string name="health_unavailable">Analisis belum dapat dimuat. Silakan coba lagi.</string>
+    <string name="health_retry">Coba Lagi</string>
+    <string name="health_record_service">Catat Servis Baru</string>
+    <string name="health_see_dashboard">Lihat Kesehatan</string>
+    <string name="health_good">Sehat</string>
+    <string name="health_warning">Mendekati servis</string>
+    <string name="health_service_now">Servis segera</string>
+    <string name="health_critical_components">Perlu segera diservis: %1$s</string>
+    <string name="health_service_channel">Pengingat servis</string>
+    <string name="health_notification_body">%1$s perlu segera diperiksa.</string>
+    <string name="health_percent">%1$d%%</string>
+    <string name="health_remaining">Sisa %1$s</string>
+    <string name="health_tire_advice">Kondisi ban juga bergantung pada usia dan kedalaman alur.</string>
+    <string name="health_drive_belt">V-Belt</string>
+    <string name="health_drive_chain">Rantai</string>
+</resources>

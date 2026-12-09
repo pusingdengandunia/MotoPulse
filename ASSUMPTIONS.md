@@ -32,3 +32,10 @@
 - Jarak dihitung antara titik bergerak yang diterima dalam segmen yang sama. Saat provider belum memiliki kecepatan, estimasi memakai dua sampel presisi berurutan. Kecepatan nol yang dilaporkan provider tetap diperlakukan sebagai berhenti.
 - Room bermigrasi dari versi 2 ke 3 untuk menyimpan nomor segmen, sehingga polyline tidak menghubungkan titik sebelum dan setelah jeda atau pemulihan. Titik asli disimpan, dan rendering mengambil maksimal 2.000 titik.
 - Penghapusan detail menghapus trip dan titik rute terkait. Odometer kendaraan tetap merepresentasikan jarak yang telah ditempuh. Kartu Analisis Kesehatan pada Ringkasan Trip memakai placeholder statis.
+
+## Fase 6 — Gemini
+
+- Endpoint daftar model Gemini mengonfirmasi `gemini-3.8-flash` sebagai Flash teks stabil dengan versi bernomor tertinggi yang tersedia untuk key proyek pada 9 Desember 2026. Nama eksplisit dipertahankan di Constants agar hasil dapat diuji ulang.
+- Perkiraan lokal membulatkan persentase ke integer terdekat dan membatasi sisa jarak ke minimum nol. Saran kondisi ban tetap tampil saat fallback.
+- Hasil analisis per trip disimpan lokal agar Ringkasan Trip bertahan setelah rotasi atau proses ditutup. Pencatatan servis mereset estimasi dan batas notifikasi komponen yang dipilih. Notifikasi yang diblokir Android tidak ditandai sudah terkirim.
+- Gemini 3.8 Flash memakai tingkat penalaran `low` untuk mengurangi latensi dalam batas 10 detik per panggilan.
