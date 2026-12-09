@@ -1,5 +1,7 @@
 package com.motopulse.app.data;
 
+import android.util.Log;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -12,11 +14,18 @@ import com.motopulse.app.domain.HealthJson;
 import com.motopulse.app.util.Constants;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import okhttp3.Dns;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
+import okhttp3.Protocol;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
@@ -27,7 +36,15 @@ final class GeminiHealthClient {
     private GeminiHealthClient() {}
 
     private final OkHttpClient client = new OkHttpClient.Builder()
-            .callTimeout(Constants.GEMINI_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
+            .protocols(Collections.singletonList(Protocol.HTTP_1_1))
+            .dns(hostname -> {
+                List<InetAddress> addresses = new ArrayList<>(Dns.SYSTEM.lookup(hostname));
+                addresses.sort((a, b) -> Boolean.compare(b instanceof Inet4Address, a instanceof Inet4Address));
+                return addresses;
+            })
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
             .followRedirects(false)
             .retryOnConnectionFailure(false)
             .build();
@@ -53,6 +70,7 @@ final class GeminiHealthClient {
         } catch (IllegalArgumentException exception) {
             throw new GeminiRequestException(0, GeminiRequestException.Kind.INVALID_REQUEST);
         }
+        Log.d("MotoPulse", "Sending Gemini chat model=" + Constants.GEMINI_MODEL + " payloadChars=" + payload.length());
         GeminiResponse response = execute(request(payload));
         try {
             return ChatReply.parse(answer(response.body()));
@@ -73,23 +91,36 @@ final class GeminiHealthClient {
     }
 
     private GeminiResponse execute(Request request) throws IOException {
-        int code = 0;
-        try (Response response = client.newCall(request).execute()) {
-            code = response.code();
-            if (!response.isSuccessful()) {
-                throw GeminiRequestException.fromHttp(code);
+        int maxRetries = 2;
+        for (int attempt = 0; attempt <= maxRetries; attempt++) {
+            int code = 0;
+            try (Response response = client.newCall(request).execute()) {
+                code = response.code();
+                if ((code == 503 || code == 429) && attempt < maxRetries) {
+                    Thread.sleep(1500L * (attempt + 1));
+                    continue;
+                }
+                if (!response.isSuccessful()) {
+                    throw GeminiRequestException.fromHttp(code);
+                }
+                if (response.body() == null) {
+                    throw new GeminiRequestException(code, GeminiRequestException.Kind.INVALID_RESPONSE);
+                }
+                return new GeminiResponse(code, response.body().string());
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                throw new GeminiRequestException(code, GeminiRequestException.Kind.CONNECTION);
+            } catch (InterruptedIOException exception) {
+                Log.e("MotoPulse", "Detail timeout: " + exception.getMessage(), exception);
+                throw new GeminiRequestException(code, GeminiRequestException.Kind.TIMEOUT);
+            } catch (GeminiRequestException exception) {
+                throw exception;
+            } catch (IOException exception) {
+                Log.e("MotoPulse", "Detail IO error: " + exception.getMessage(), exception);
+                throw new GeminiRequestException(code, GeminiRequestException.Kind.CONNECTION);
             }
-            if (response.body() == null) {
-                throw new GeminiRequestException(code, GeminiRequestException.Kind.INVALID_RESPONSE);
-            }
-            return new GeminiResponse(code, response.body().string());
-        } catch (java.io.InterruptedIOException exception) {
-            throw new GeminiRequestException(code, GeminiRequestException.Kind.TIMEOUT);
-        } catch (GeminiRequestException exception) {
-            throw exception;
-        } catch (IOException exception) {
-            throw new GeminiRequestException(code, GeminiRequestException.Kind.CONNECTION);
         }
+        throw GeminiRequestException.fromHttp(503);
     }
 
     private record GeminiResponse(int code, String body) {}
@@ -126,7 +157,7 @@ final class GeminiHealthClient {
             throw new IllegalArgumentException("Expected a final user message");
         }
         root.add("contents", contents);
-        root.add("generationConfig", generationConfig(Constants.GEMINI_CHAT_RESPONSE_MIME_TYPE));
+        root.add("generationConfig", generationConfig(Constants.GEMINI_CHAT_RESPONSE_MIME_TYPE, false));
         return root.toString();
     }
 
@@ -134,23 +165,25 @@ final class GeminiHealthClient {
         JsonObject root = new JsonObject();
         root.add("systemInstruction", content(Constants.GEMINI_HEALTH_INSTRUCTION + "\n"
                 + Constants.GEMINI_HEALTH_SCHEMA_INSTRUCTION.replace("{drive}",
-                        input.name(com.motopulse.app.domain.Component.DRIVE))));
+                input.name(com.motopulse.app.domain.Component.DRIVE))));
         JsonArray contents = new JsonArray();
         JsonObject user = content(input.prompt());
         user.addProperty("role", "user");
         contents.add(user);
         root.add("contents", contents);
-        root.add("generationConfig", generationConfig(Constants.GEMINI_RESPONSE_MIME_TYPE));
+        root.add("generationConfig", generationConfig(Constants.GEMINI_RESPONSE_MIME_TYPE, false));
         return root.toString();
     }
 
-    private static JsonObject generationConfig(String responseMimeType) {
+    private static JsonObject generationConfig(String responseMimeType, boolean enableThinking) {
         JsonObject config = new JsonObject();
         config.addProperty("temperature", Constants.GEMINI_TEMPERATURE);
         config.addProperty("responseMimeType", responseMimeType);
-        JsonObject thinking = new JsonObject();
-        thinking.addProperty("thinkingLevel", Constants.GEMINI_THINKING_LEVEL);
-        config.add("thinkingConfig", thinking);
+        if (enableThinking) {
+            JsonObject thinking = new JsonObject();
+            thinking.addProperty("thinkingLevel", Constants.GEMINI_THINKING_LEVEL);
+            config.add("thinkingConfig", thinking);
+        }
         return config;
     }
 
@@ -180,7 +213,7 @@ final class GeminiHealthClient {
             }
             return text.toString();
         } catch (JsonParseException | IllegalStateException | NullPointerException
-                | UnsupportedOperationException | IndexOutOfBoundsException exception) {
+                 | UnsupportedOperationException | IndexOutOfBoundsException exception) {
             throw new IOException("Invalid Gemini envelope", exception);
         }
     }

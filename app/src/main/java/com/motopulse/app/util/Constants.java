@@ -37,11 +37,11 @@ public final class Constants {
             + "Sertakan tepat satu entri untuk Oli Mesin, Kampas Rem, {drive}, dan Ban. Bulatkan health_percent ke integer terdekat. "
             + "Sisa km minimal nol. Status good jika di atas 50, warning jika 20 sampai 50, critical jika di bawah 20. "
             + "Gunakan bahasa Indonesia. Untuk Ban, sebut usia dan kedalaman alur pada advice.";
-    public static final String GEMINI_MODEL = "gemini-3.8-flash";
+    public static final String GEMINI_MODEL = "gemini-flash-lite-latest";
     public static final String GEMINI_THINKING_LEVEL = "low";
     public static final double GEMINI_TEMPERATURE = 0.2;
     public static final String GEMINI_RESPONSE_MIME_TYPE = "application/json";
-    public static final long GEMINI_TIMEOUT_MILLIS = 10_000;
+    public static final long GEMINI_TIMEOUT_MILLIS = 60_000;
     public static final int GEMINI_MAX_JSON_RETRIES = 1;
     public static final String GEMINI_CHAT_INSTRUCTION =
             "Kamu adalah Mekanik MotoPulse, asisten perawatan sepeda motor berbahasa Indonesia. Gunakan konteks data motor yang diberikan. Jawab singkat dan praktis. Hanya bahas topik sepeda motor. Untuk masalah rem, kelistrikan, atau bahan bakar, sarankan pemeriksaan di bengkel. Jangan mengarang data yang tidak ada di konteks.";
