@@ -22,3 +22,11 @@ Buat profil motor, catat odometer awal, dan tunggu **GPS siap**. Jalankan uji be
 ## Kesimpulan
 
 Semua skenario Fase 4 lulus di Realme C55. Tidak ada bug terbuka.
+
+## Regresi Pengaturan dan tema (Fase 5)
+
+| Skenario | Hasil yang diharapkan | Hasil | Catatan |
+| --- | --- | --- | --- |
+| Dari Garage, buka Pengaturan lalu hidupkan dan matikan Mode Saku. | Pengaturan terbuka tanpa crash. Sakelar berubah menjadi oranye saat aktif dan pilihan bertahan setelah layar dibuka ulang. | | |
+| Di Pengaturan, ubah tema tiga kali dengan urutan Gelap → Terang → Otomatis. | Setelah setiap perubahan, Pengaturan tetap terlihat dan responsif. Tema berlaku tanpa menutup aplikasi. Mode Otomatis mengikuti kondisi cahaya sesuai jeda sensor. | | |
+| Mulai trip dengan GPS siap, buka Garage → Pengaturan dan ubah tema. Kembali ke Tracking dan selesaikan trip yang sama. | Pengaturan tetap responsif. Rute, durasi, dan jarak berlanjut pada trip yang sama. Layanan dan notifikasi tracking tetap berjalan selama perubahan tema jika izin notifikasi diberikan. Tidak ada dialog pemulihan atau trip duplikat. | | |

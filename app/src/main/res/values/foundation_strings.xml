@@ -8,4 +8,13 @@
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="garage_profile_summary">%1$s · %2$s km</string>
+    <string name="settings_riding">Berkendara</string>
+    <string name="settings_pocket_mode">Mode Saku</string>
+    <string name="settings_switch_on">Aktif</string>
+    <string name="settings_switch_off">Nonaktif</string>
+    <string name="settings_pocket_description">Redupkan dan kunci layar saat ponsel tertutup selama perjalanan.</string>
+    <string name="settings_account">Akun</string>
+    <string name="settings_account_placeholder">Pengaturan akun belum tersedia</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_version">Versi aplikasi</string>
 </resources>

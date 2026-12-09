@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.motopulse.app.BuildConfig;
 import com.motopulse.app.R;
 import com.motopulse.app.databinding.FragmentSettingsBinding;
 import com.motopulse.app.util.ThemePreferences;
@@ -42,6 +43,11 @@ public final class SettingsFragment extends Fragment {
             }
             selected.select(requireContext());
         });
+
+        binding.pocketModeSwitch.setChecked(ThemePreferences.pocketModeEnabled(requireContext()));
+        binding.pocketModeSwitch.setOnCheckedChangeListener((button, enabled) ->
+                ThemePreferences.setPocketModeEnabled(requireContext(), enabled));
+        binding.settingsVersion.setText(BuildConfig.VERSION_NAME);
 
         binding.foundationTools.inflateMenu(R.menu.foundation_tools);
         if (binding.foundationTools.getMenu().size() > 0) {

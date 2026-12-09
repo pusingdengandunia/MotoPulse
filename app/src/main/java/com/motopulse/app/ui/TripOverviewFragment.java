@@ -17,7 +17,6 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.GoogleMapOptions;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.MapStyleOptions;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -179,10 +178,10 @@ public final class TripOverviewFragment extends Fragment {
         mapRequested = true;
         SupportMapFragment fragment = (SupportMapFragment) getChildFragmentManager()
                 .findFragmentById(R.id.trip_route_map);
-        if (fragment == null) {
-            fragment = SupportMapFragment.newInstance(new GoogleMapOptions().useViewLifecycleInFragment(true));
+        if (!(fragment instanceof LifecycleSafeMapFragment)) {
+            fragment = LifecycleSafeMapFragment.create();
             getChildFragmentManager().beginTransaction()
-                    .add(R.id.trip_route_map, fragment).commitNow();
+                    .replace(R.id.trip_route_map, fragment).commitNow();
         }
         FragmentTripOverviewBinding current = binding;
         fragment.getMapAsync(ready -> {

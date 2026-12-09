@@ -8,6 +8,6 @@ public final class MotoPulseApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        ThemePreferences.read(this).apply();
+        ThemePreferences.read(this).apply("startup");
     }
 }

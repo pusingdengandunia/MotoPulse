@@ -5,7 +5,10 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -16,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
@@ -34,9 +38,19 @@ public final class MainActivity extends AppCompatActivity {
     private Trip unfinishedTrip;
     private long offeredRecoveryId;
     private AlertDialog recoveryDialog;
+    private ActivityMainBinding binding;
+    private SensorUxController sensors;
+    private boolean pocketVisible;
+    private float previousBrightness;
+    private int previousVisibleBars;
+    private int previousBarsBehavior;
+    private boolean restoredState;
+    private boolean savedState;
+
     @Override
     protected void attachBaseContext(Context newBase) {
-        Configuration localized = new Configuration(newBase.getResources().getConfiguration());
+        // Override the locale only. A snapshot would also pin uiMode and other system qualifiers.
+        Configuration localized = new Configuration();
         Locale indonesian = Locale.forLanguageTag("id-ID");
         localized.setLocale(indonesian);
         // Material's date picker also formats accessible day labels via the process locale.
@@ -46,6 +60,9 @@ public final class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        restoredState = savedInstanceState != null;
+        Log.i("MotoPulse", "event=theme_activity_create instance=" + activityId()
+                + " savedInstanceState=" + restoredState);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         boolean light = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
@@ -54,15 +71,17 @@ public final class MainActivity extends AppCompatActivity {
         bars.setAppearanceLightStatusBars(light);
         bars.setAppearanceLightNavigationBars(light);
 
-        ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainRoot, (view, insets) -> {
             var safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
             view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
         ViewCompat.requestApplyInsets(binding.getRoot());
+
+        sensors = new SensorUxController(this, this::showPocketOverlay);
 
         NavHostFragment host = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host);
@@ -77,12 +96,16 @@ public final class MainActivity extends AppCompatActivity {
             boolean mainTab = id == R.id.trackingFragment || id == R.id.healthFragment
                     || id == R.id.mechanicFragment || id == R.id.garageFragment;
             binding.navigationContainer.setVisibility(mainTab ? View.VISIBLE : View.GONE);
+            sensors.setTrackingScreenVisible(id == R.id.trackingFragment);
         });
         MotoPulseDatabase.getInstance(this).tripDao().observeUnfinished().observe(this, trip -> {
             unfinishedTrip = trip;
             offerTripRecovery(false);
         });
-        TripRuntime.state().observe(this, state -> offerTripRecovery(false));
+        TripRuntime.state().observe(this, state -> {
+            sensors.refresh();
+            offerTripRecovery(false);
+        });
         TripRuntime.starting().observe(this, state -> offerTripRecovery(false));
         TripRuntime.summary().observe(this, summary -> showPendingSummary());
         TripRuntime.failure().observe(this, failure -> {
@@ -91,6 +114,100 @@ public final class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, R.string.trip_start_failed, Toast.LENGTH_LONG).show();
             }
         });
+        Log.i("MotoPulse", "event=theme_activity_ready instance=" + activityId()
+                + " uiMode=" + nightMode(getResources().getConfiguration())
+                + " destination=" + (controller.getCurrentDestination() == null
+                        ? "pending" : controller.getCurrentDestination().getDisplayName())
+                + " tripEngaged=" + TripRuntime.isEngaged());
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        savedState = true;
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onDestroy() {
+        Log.i("MotoPulse", "event=theme_activity_destroy instance=" + activityId()
+                + " savedInstanceStateOnCreate=" + restoredState + " stateSaved=" + savedState
+                + " changingConfiguration=" + isChangingConfigurations()
+                + " tripEngaged=" + TripRuntime.isEngaged());
+        super.onDestroy();
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        Log.i("MotoPulse", "event=theme_configuration_changed instance=" + activityId()
+                + " uiMode=" + nightMode(newConfig));
+        super.onConfigurationChanged(newConfig);
+    }
+
+    private String activityId() {
+        return Integer.toHexString(System.identityHashCode(this));
+    }
+
+    private static int nightMode(Configuration configuration) {
+        return configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        sensors.resume();
+    }
+
+    @Override
+    protected void onPause() {
+        sensors.pause();
+        super.onPause();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (pocketVisible) {
+            return true;
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    private void showPocketOverlay(boolean visible) {
+        if (pocketVisible == visible) {
+            return;
+        }
+        pocketVisible = visible;
+        Log.i("MotoPulse", "event=pocket_overlay instance=" + activityId() + " visible=" + visible
+                + " tripEngaged=" + TripRuntime.isEngaged());
+        var window = getWindow();
+        var attributes = window.getAttributes();
+        var controller = WindowCompat.getInsetsController(window, window.getDecorView());
+        int status = WindowInsetsCompat.Type.statusBars();
+        int navigation = WindowInsetsCompat.Type.navigationBars();
+        int bars = status | navigation;
+
+        if (visible) {
+            binding.mainRoot.cancelPendingInputEvents();
+            var insets = ViewCompat.getRootWindowInsets(binding.getRoot());
+            previousVisibleBars = insets == null || insets.isVisible(status) ? status : 0;
+            if (insets == null || insets.isVisible(navigation)) {
+                previousVisibleBars |= navigation;
+            }
+            previousBarsBehavior = controller.getSystemBarsBehavior();
+            previousBrightness = attributes.screenBrightness;
+            binding.pocketOverlay.setVisibility(View.VISIBLE);
+            binding.mainRoot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            attributes.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF;
+            controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            controller.hide(WindowInsetsCompat.Type.ime());
+            controller.hide(bars);
+        } else {
+            attributes.screenBrightness = previousBrightness;
+            controller.setSystemBarsBehavior(previousBarsBehavior);
+            controller.show(previousVisibleBars);
+            binding.mainRoot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+            binding.pocketOverlay.setVisibility(View.GONE);
+        }
+        window.setAttributes(attributes);
     }
 
     @Override

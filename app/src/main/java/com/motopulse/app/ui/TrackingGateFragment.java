@@ -32,7 +32,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.GoogleMapOptions;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.CameraPosition;
@@ -267,10 +266,10 @@ public final class TrackingGateFragment extends Fragment {
         mapRequested = true;
         SupportMapFragment supportMap = (SupportMapFragment) getChildFragmentManager()
                 .findFragmentById(R.id.tracking_map);
-        if (supportMap == null) {
-            supportMap = SupportMapFragment.newInstance(new GoogleMapOptions().useViewLifecycleInFragment(true));
+        if (!(supportMap instanceof LifecycleSafeMapFragment)) {
+            supportMap = LifecycleSafeMapFragment.create();
             getChildFragmentManager().beginTransaction()
-                    .add(R.id.tracking_map, supportMap)
+                    .replace(R.id.tracking_map, supportMap)
                     .commitNow();
         }
         FragmentTrackingBinding targetView = binding;

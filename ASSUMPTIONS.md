@@ -45,3 +45,10 @@
 - Riwayat berada di ViewModel Activity selama sesi, termasuk saat berpindah tab atau rotasi. Permintaan mengirim paling banyak 10 pesan terakhir termasuk pertanyaan terbaru. Awal riwayat yang terpotong dimulai dari pesan pengguna.
 - Chat terkunci selama trip dimulai, aktif, dijeda, atau belum dipulihkan. Tanpa profil atau trip selesai, konteks menyebut data yang belum tersedia.
 - Chat memakai keluaran teks biasa. Instruksi membatasi topik ke sepeda motor dan meminta rujukan ke bengkel resmi untuk masalah berisiko. Aplikasi menambahkan rujukan untuk istilah terkait yang dikenali. Chat memakai REST, model, dan batas 10 detik dari klien Fase 6.
+
+## Fase 5 — Sensor UX
+
+- Mode Saku aktif secara default dan hanya berjalan di Activity yang sedang tampil ketika status trip aktif. Jeda trip, menonaktifkan sakelar, atau meninggalkan Activity segera memulihkan tampilan sebelumnya.
+- Tema Otomatis mengikuti sistem saat proses baru dimulai sampai ada pembacaan stabil. Keputusan sensor terakhir bertahan di memori selama proses hidup, termasuk ketika tema membuat Activity dan peta dibuat ulang.
+- Selama proximity tertutup pada trip aktif, sensor cahaya dihentikan sejak penundaan Mode Saku dimulai agar penutupan saku tidak memicu tema. Hitungan cahaya dimulai lagi setelah sensor terbuka.
+- Perangkat tanpa sensor cahaya memakai tema sistem untuk pilihan Otomatis. Perangkat tanpa sensor proximity melewati Mode Saku. Posisi dan peredupan layar tetap bergantung pada respons perangkat.
