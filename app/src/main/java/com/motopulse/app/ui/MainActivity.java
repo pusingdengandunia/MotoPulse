@@ -96,12 +96,17 @@ public final class MainActivity extends AppCompatActivity {
     @Override
     protected void onPostResume() {
         super.onPostResume();
-        showPendingSummary();
-        offerTripRecovery(false);
+        getWindow().getDecorView().post(() -> {
+            if (!isDestroyed()) {
+                showPendingSummary();
+                offerTripRecovery(false);
+            }
+        });
     }
 
     boolean offerTripRecovery(boolean explicit) {
         if (unfinishedTrip == null || TripRuntime.isEngaged()
+                || isFinishing() || getSupportFragmentManager().isStateSaved()
                 || (tripNavigation.getCurrentDestination() != null
                         && tripNavigation.getCurrentDestination().getId() == R.id.tripSummaryFragment)
                 || TripRuntime.summary().getValue() != null

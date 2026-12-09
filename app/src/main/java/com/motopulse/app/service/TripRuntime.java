@@ -2,6 +2,7 @@ package com.motopulse.app.service;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.LiveData;
@@ -39,14 +40,20 @@ public final class TripRuntime {
             ContextCompat.startForegroundService(context,
                     intent(context, TripRecordingService.BEGIN, recoveryId));
         } catch (IllegalStateException | SecurityException exception) {
+            Log.w(TripRecordingService.LOG_TAG, "event=service_start_rejected", exception);
             failed();
         }
     }
 
     public static void command(Context context, String action, long id) {
+        State current = STATE.getValue();
+        if (current == null || current.trip().id != id) {
+            return;
+        }
         try {
             context.startService(intent(context, action, id));
         } catch (IllegalStateException | SecurityException exception) {
+            Log.w(TripRecordingService.LOG_TAG, "event=service_command_rejected tripId=" + id, exception);
             FAILURE.setValue(true);
         }
     }

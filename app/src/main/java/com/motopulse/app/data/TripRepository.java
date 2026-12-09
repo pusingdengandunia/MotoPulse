@@ -1,5 +1,6 @@
 package com.motopulse.app.data;
 
+import com.motopulse.app.domain.TripDistance;
 import com.motopulse.app.domain.TripStatus;
 
 import java.util.List;
@@ -46,9 +47,12 @@ public final class TripRepository {
             if (recover(trip.id) == null) {
                 return null;
             }
+            double roundedDistance = TripDistance.roundKilometers(trip.distanceKm);
+            Trip finished = new Trip(trip.id, trip.startTime, trip.endTime, roundedDistance,
+                    trip.durationSec, trip.avgSpeedKmh, trip.maxSpeedKmh, TripStatus.FINISHED);
             trips.upsertTrackPoints(pending);
-            trips.upsertTrip(trip);
-            if (database.garageDao().addTripDistance(Motorcycle.ACTIVE_ID, trip.distanceKm) != 1) {
+            trips.upsertTrip(finished);
+            if (database.garageDao().addTripDistance(Motorcycle.ACTIVE_ID, roundedDistance) != 1) {
                 throw new IllegalStateException("The motorcycle for this trip is missing");
             }
             return database.garageDao().loadMotorcycle(Motorcycle.ACTIVE_ID).currentOdometerKm;

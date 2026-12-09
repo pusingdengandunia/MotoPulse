@@ -47,14 +47,22 @@ public final class TrackingLocationSource {
         LocationCallback registration = new LocationCallback() {
             @Override
             public void onLocationResult(LocationResult result) {
-                if (callback == this && result.getLastLocation() != null) {
-                    listener.accept(result.getLastLocation());
+                for (Location location : result.getLocations()) {
+                    if (callback != this) {
+                        break;
+                    }
+                    listener.accept(location);
                 }
             }
         };
         callback = registration;
         try {
             client.requestLocationUpdates(request, registration, Looper.getMainLooper())
+                    .addOnSuccessListener(ContextCompat.getMainExecutor(context), ignored -> {
+                        if (callback != registration) {
+                            client.removeLocationUpdates(registration);
+                        }
+                    })
                     .addOnFailureListener(ContextCompat.getMainExecutor(context), error -> {
                         if (callback == registration) {
                             stop();

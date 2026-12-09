@@ -25,6 +25,7 @@ import com.motopulse.app.data.TrackingLocationSource;
 import com.motopulse.app.data.Trip;
 import com.motopulse.app.data.TripRepository;
 import com.motopulse.app.domain.GpsPointFilter;
+import com.motopulse.app.domain.TripClock;
 import com.motopulse.app.domain.TripDistance;
 import com.motopulse.app.domain.TripStatus;
 import com.motopulse.app.ui.MainActivity;
@@ -45,7 +46,7 @@ public final class TripRecordingService extends Service {
     static final String EXTRA_TRIP = "tripId";
     private static final String CHANNEL = "trip_recording";
     private static final int NOTIFICATION_ID = 410;
-    private static final String LOG_TAG = "TripRecordingService";
+    static final String LOG_TAG = "MotoPulse";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -63,7 +64,8 @@ public final class TripRecordingService extends Service {
     private double distanceKm;
     private double maxSpeedKmh;
     private float currentSpeedKmh;
-    private long accumulatedDurationMs;
+    private TripClock clock;
+    private Runnable terminalResult;
     private long activeSince;
     private long lastFlush;
     private long lastLocationElapsed;
@@ -94,9 +96,7 @@ public final class TripRecordingService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent == null ? null : intent.getAction();
-        if (BEGIN.equals(action) && ending) {
-            TripRuntime.failed();
-            stopSelf(startId);
+        if (ending) {
             return START_NOT_STICKY;
         }
         if (BEGIN.equals(action) && !foreground) {
@@ -106,7 +106,9 @@ public final class TripRecordingService extends Service {
                 foreground = true;
                 main.postDelayed(tick, Constants.TRACKER_TICK_MILLIS);
             } catch (IllegalStateException | SecurityException exception) {
-                TripRuntime.failed();
+                Log.w(LOG_TAG, "event=foreground_start_failed", exception);
+                terminalResult = TripRuntime::failed;
+                ending = true;
                 stopSelf(startId);
                 return START_NOT_STICKY;
             }
@@ -132,7 +134,11 @@ public final class TripRecordingService extends Service {
         main.removeCallbacksAndMessages(null);
         source.stop();
         worker.shutdownNow();
-        TripRuntime.publish(null);
+        if (terminalResult == null) {
+            TripRuntime.publish(null);
+        } else {
+            terminalResult.run();
+        }
         super.onDestroy();
     }
 
@@ -185,7 +191,6 @@ public final class TripRecordingService extends Service {
         }
         distanceKm = trip.distanceKm;
         maxSpeedKmh = trip.maxSpeedKmh;
-        accumulatedDurationMs = TimeUnit.SECONDS.toMillis(trip.durationSec);
         if (recoveryId != 0) {
             route.addAll(repository.loadPoints(trip.id));
             if (!route.isEmpty()) {
@@ -197,6 +202,9 @@ public final class TripRecordingService extends Service {
         }
         activeSince = SystemClock.elapsedRealtime();
         lastFlush = activeSince;
+        clock = new TripClock(trip.durationSec, trip.status, activeSince);
+        Log.i(LOG_TAG, "event=" + (recoveryId == 0 ? "start" : "recovery")
+                + " tripId=" + trip.id + " status=" + trip.status + " points=" + route.size());
         // Preserve the recovered pause state until the rider explicitly taps Lanjut.
         if (trip.status == TripStatus.ACTIVE) {
             startSource();
@@ -212,6 +220,8 @@ public final class TripRecordingService extends Service {
                 source.start(location -> submit(() -> {
                     if (generation == sourceGeneration && trip.status == TripStatus.ACTIVE) {
                         onLocation(location);
+                    } else {
+                        logDroppedPoint("inactive_segment");
                     }
                 }), () -> submit(() -> {
                     if (generation == sourceGeneration && trip.status == TripStatus.ACTIVE) {
@@ -226,16 +236,23 @@ public final class TripRecordingService extends Service {
     private void onLocation(Location location) {
         long elapsed = TimeUnit.NANOSECONDS.toMillis(location.getElapsedRealtimeNanos());
         long now = SystemClock.elapsedRealtime();
-        if (now - elapsed >= Constants.GPS_FIX_MAX_AGE_MILLIS || elapsed <= lastLocationElapsed
-                || !location.hasAccuracy() || !Float.isFinite(location.getAccuracy())
-                || location.getAccuracy() > Constants.GPS_MAX_ACCURACY_METERS) {
+        if (elapsed < activeSince || elapsed <= lastLocationElapsed
+                || now - elapsed >= Constants.GPS_FIX_MAX_AGE_MILLIS) {
+            logDroppedPoint(elapsed < activeSince ? "before_segment"
+                    : elapsed <= lastLocationElapsed ? "out_of_order" : "stale");
+            return;
+        }
+        if (!location.hasAccuracy() || !Float.isFinite(location.getAccuracy())
+                || location.getAccuracy() < 0 || location.getAccuracy() > Constants.GPS_MAX_ACCURACY_METERS) {
+            logDroppedPoint("accuracy");
             return;
         }
         lastLocationElapsed = elapsed;
         Float speed = location.hasSpeed() ? location.getSpeed() : null;
         GpsPointFilter.Accepted result = filter.accept(new GpsPointFilter.Fix(location.getLatitude(),
-                location.getLongitude(), location.getAccuracy(), speed, elapsed));
-        currentSpeedKmh = speed == null ? 0 : Math.max(0f, speed * Constants.METERS_PER_SECOND_TO_KMH);
+                location.getLongitude(), location.getAccuracy(), speed, elapsed), this::logDroppedPoint);
+        currentSpeedKmh = speed == null || !Float.isFinite(speed)
+                ? 0 : Math.max(0f, speed * Constants.METERS_PER_SECOND_TO_KMH);
         if (result != null) {
             currentSpeedKmh = result.speedMetersPerSecond() * Constants.METERS_PER_SECOND_TO_KMH;
             maxSpeedKmh = Math.max(maxSpeedKmh, currentSpeedKmh);
@@ -251,6 +268,10 @@ public final class TripRecordingService extends Service {
         }
         checkpointIfDue(now);
         publish();
+    }
+
+    private void logDroppedPoint(String reason) {
+        Log.d(LOG_TAG, "event=gps_drop tripId=" + trip.id + " reason=" + reason);
     }
 
     private void tickRecording() {
@@ -272,9 +293,10 @@ public final class TripRecordingService extends Service {
     }
 
     private void pause() {
-        accumulatedDurationMs += SystemClock.elapsedRealtime() - activeSince;
+        clock.pause(SystemClock.elapsedRealtime());
         currentSpeedKmh = 0;
         trip = snapshot(TripStatus.PAUSED, null);
+        Log.i(LOG_TAG, "event=pause tripId=" + trip.id);
         sourceGeneration++;
         main.post(source::stop);
         checkpoint();
@@ -284,8 +306,10 @@ public final class TripRecordingService extends Service {
 
     private void resume() {
         activeSince = SystemClock.elapsedRealtime();
+        clock.resume(activeSince);
         filter.reset();
         segment++;
+        Log.i(LOG_TAG, "event=resume tripId=" + trip.id);
         trip = snapshot(TripStatus.ACTIVE, null);
         checkpoint();
         startSource();
@@ -295,6 +319,7 @@ public final class TripRecordingService extends Service {
 
     private void checkpoint() {
         repository.checkpoint(snapshot(trip.status, null), pending);
+        Log.i(LOG_TAG, "event=checkpoint tripId=" + trip.id + " points=" + pending.size());
         pending.clear();
         lastFlush = SystemClock.elapsedRealtime();
     }
@@ -305,19 +330,14 @@ public final class TripRecordingService extends Service {
         if (odometer == null) {
             end(TripRuntime::failed);
         } else {
+            Log.i(LOG_TAG, "event=finish tripId=" + finalTrip.id);
             end(() -> TripRuntime.completed(finalTrip.id, odometer));
         }
     }
 
     private Trip snapshot(TripStatus status, Long endTime) {
-        long durationMs = accumulatedDurationMs;
-        if (trip.status == TripStatus.ACTIVE && status != TripStatus.PAUSED) {
-            durationMs += SystemClock.elapsedRealtime() - activeSince;
-        }
-        long duration = TimeUnit.MILLISECONDS.toSeconds(durationMs);
-        double storedDistance = status == TripStatus.FINISHED
-                ? TripDistance.roundKilometers(distanceKm) : distanceKm;
-        return new Trip(trip.id, trip.startTime, endTime, storedDistance, duration,
+        long duration = clock.elapsedSeconds(SystemClock.elapsedRealtime());
+        return new Trip(trip.id, trip.startTime, endTime, distanceKm, duration,
                 TripDistance.averageSpeedKmh(distanceKm, duration), maxSpeedKmh, status);
     }
 
@@ -338,8 +358,12 @@ public final class TripRecordingService extends Service {
         long id = trip.id;
         boolean paused = trip.status == TripStatus.PAUSED;
         main.post(() -> {
-            if (!ending) {
-                notifications.notify(NOTIFICATION_ID, notification(id, paused));
+            if (!ending && notifications.areNotificationsEnabled()) {
+                try {
+                    notifications.notify(NOTIFICATION_ID, notification(id, paused));
+                } catch (SecurityException exception) {
+                    Log.w(LOG_TAG, "event=notification_update_denied", exception);
+                }
             }
         });
     }
@@ -377,8 +401,8 @@ public final class TripRecordingService extends Service {
         main.post(() -> {
             source.stop();
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
+            terminalResult = result;
             stopSelf();
-            result.run();
         });
     }
 }

@@ -169,6 +169,7 @@ public final class TrackingGateFragment extends Fragment {
         binding.odometer.setText(getString(R.string.tracking_odometer,
                 GarageText.kilometers(motorcycle.currentOdometerKm, true)));
         refreshTracking();
+        maybeStartRecording();
     }
 
     private void refreshTracking() {
@@ -419,9 +420,9 @@ public final class TrackingGateFragment extends Fragment {
     }
 
     private void maybeStartRecording() {
-        if (startAfterNotificationResult && isResumed() && binding != null) {
+        if (startAfterNotificationResult && isResumed() && binding != null && profileReady) {
             startAfterNotificationResult = false;
-            if (profileReady && hasPrecisePermission()) {
+            if (hasPrecisePermission()) {
                 TripRuntime.begin(requireContext(), 0);
             }
         }
