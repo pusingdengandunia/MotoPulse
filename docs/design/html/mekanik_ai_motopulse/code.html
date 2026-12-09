@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mekanik AI — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-md py-md border-b border-outline flex items-center justify-between bg-background sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">speed</span>
+        <span class="font-title text-title text-on-background" data-design-text-token="title">MotoPulse</span>
+      </div>
+      <div class="flex items-center gap-xs px-sm py-xs bg-surface border border-outline rounded">
+        <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption text-on-surface tabular-nums" data-design-text-token="caption">Vario 125 · 12.480 km</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md py-md pb-[224px] flex flex-col gap-md">
+
+      <!-- Context Chip at Top -->
+      <div class="self-start inline-flex items-center gap-xs px-md py-sm bg-surface border border-outline rounded-full">
+        <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption text-on-surface tabular-nums" data-design-text-token="caption">Vario 125 • 12.480 km • Trip terakhir 18 km</span>
+      </div>
+
+      <!-- Chat Thread -->
+      <section id="chat-thread" class="flex flex-col gap-md">
+        <!-- User Bubble (Orange) -->
+        <div class="self-end max-w-[85%] bg-primary text-on-primary rounded p-md flex flex-col gap-xs">
+          <span class="font-caption text-caption uppercase" data-design-text-token="caption">Anda</span>
+          <p class="font-body text-body text-pretty" data-design-text-token="body">Rem depan mulai berdecit waktu macet di Jalan Ahmad Yani, kira-kira kenapa ya?</p>
+        </div>
+
+        <!-- AI Bubble (Dark Surface) -->
+        <article class="self-start max-w-[92%] bg-surface text-on-surface border border-outline rounded p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">smart_toy</span>
+            <span class="font-caption text-caption text-primary uppercase" data-design-text-token="caption">Mekanik AI</span>
+          </div>
+          <p class="font-body text-body text-on-surface text-pretty" data-design-text-token="body">
+            Kampas rem depan Vario 125 Anda sudah melewati batas servis 80 km sejak ganti terakhir di 4.200 km. Suara decit menandakan kampas mulai tipis atau piringan kotor debu jalanan.
+          </p>
+          <p class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">
+            Saran: Segera ganti kampas rem depan (estimasi Surabaya Rp 75.000 – Rp 95.000).
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Suggested Question Chips + Fixed Input Bar above Bottom Navigation -->
+    <div class="fixed bottom-[64px] inset-x-0 z-20 bg-background border-t border-outline max-w-md mx-auto px-md py-sm flex flex-col gap-sm">
+      <!-- 3 Suggested Question Chips -->
+      <div class="flex flex-wrap gap-sm">
+        <button type="button" class="symptom-chip min-h-[40px] px-md bg-surface text-on-surface border border-outline rounded-full font-caption text-caption hover:bg-surface-elevated transition-colors duration-state-change">
+          <span data-design-text-token="caption">Kenapa motor brebet?</span>
+        </button>
+        <button type="button" class="symptom-chip min-h-[40px] px-md bg-surface text-on-surface border border-outline rounded-full font-caption text-caption hover:bg-surface-elevated transition-colors duration-state-change">
+          <span data-design-text-token="caption">Kapan ganti kampas rem?</span>
+        </button>
+        <button type="button" class="symptom-chip min-h-[40px] px-md bg-surface text-on-surface border border-outline rounded-full font-caption text-caption hover:bg-surface-elevated transition-colors duration-state-change">
+          <span data-design-text-token="caption">Oli apa yang cocok?</span>
+        </button>
+      </div>
+
+      <!-- Input Bar with Send Button (56dp min height) -->
+      <form id="ai-form" class="flex items-center gap-sm">
+        <label for="ai-input" class="sr-only">Tulis keluhan motor</label>
+        <input id="ai-input" type="text" placeholder="Tanya gejala atau jadwal servis..." class="flex-1 min-h-touch-target bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded px-md font-body text-body focus:border-primary focus:ring-0">
+        <button type="submit" aria-label="Kirim pertanyaan ke Mekanik AI" class="min-h-touch-target min-w-[56px] bg-primary text-on-primary rounded inline-flex items-center justify-center transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Navigasi Utama" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline max-w-md mx-auto grid grid-cols-4">
+      <a href="../tracking/Tracking.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">navigation</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Tracking</span>
+      </a>
+      <a href="../kesehatan/Kesehatan.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">monitor_heart</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Kesehatan</span>
+      </a>
+      <a href="../mekanik-ai/MekanikAI.html" aria-current="page" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Mekanik AI</span>
+      </a>
+      <a href="../garage/Garage.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Garage</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('ai-input');
+      var form = document.getElementById('ai-form');
+      var thread = document.getElementById('chat-thread');
+      var chips = document.querySelectorAll('.symptom-chip');
+
+      var replies = {
+        'Kenapa motor brebet?': 'Pada Vario 125 di 12.480 km, brebet umumnya disebabkan busi mulai lemah, filter udara kotor, atau injektor perlu dibersihkan.',
+        'Kapan ganti kampas rem?': 'Kampas rem depan Anda sudah lewat 80 km dari batas aman. Disarankan ganti minggu ini sebelum merusak piringan cakram.',
+        'Oli apa yang cocok?': 'Gunakan AHM Oil MPX2 10W-30 JASO MB (0,8 liter) untuk tarikan ringan dan pendinginan optimal di kemacetan Surabaya.'
+      };
+
+      function appendMessage(text) {
+        if (!text) return;
+        var userBubble = document.createElement('div');
+        userBubble.className = 'self-end max-w-[85%] bg-primary text-on-primary rounded p-md flex flex-col gap-xs';
+        userBubble.innerHTML = '<span class="font-caption text-caption uppercase">Anda</span><p class="font-body text-body text-pretty"></p>';
+        userBubble.querySelector('p').textContent = text;
+        thread.appendChild(userBubble);
+
+        var aiReply = replies[text] || 'Berdasarkan odometer 12.480 km pada Vario 125 Anda, cek kondisi oli mesin dan kampas rem depan di bengkel terdekat.';
+        var aiBubble = document.createElement('article');
+        aiBubble.className = 'self-start max-w-[92%] bg-surface text-on-surface border border-outline rounded p-md flex flex-col gap-sm';
+        aiBubble.innerHTML = '<div class="flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">smart_toy</span><span class="font-caption text-caption text-primary uppercase">Mekanik AI</span></div><p class="font-body text-body text-on-surface text-pretty"></p>';
+        aiBubble.querySelector('p').textContent = aiReply;
+        thread.appendChild(aiBubble);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var text = chip.querySelector('span').textContent.trim();
+          appendMessage(text);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = input.value.trim();
+        if (val) {
+          appendMessage(val);
+          input.value = '';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

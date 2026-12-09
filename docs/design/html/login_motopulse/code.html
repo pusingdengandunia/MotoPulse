@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto px-md py-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Centered Auth Stack -->
+    <main class="flex-1 flex flex-col justify-center gap-lg">
+
+      <!-- Centered Logo Mark, App Name & Tagline -->
+      <div class="flex flex-col items-center text-center gap-sm">
+        <div class="w-[56px] h-[56px] rounded bg-surface border border-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">speed</span>
+        </div>
+        <h1 class="font-title text-title text-on-background" data-design-text-token="title">MotoPulse</h1>
+        <p class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Pantau motor, jaga performa</p>
+      </div>
+
+      <!-- Google Sign-In Button (56px tall, outlined with 1px outline-strong border) -->
+      <button type="button" class="w-full min-h-touch-target px-lg bg-surface text-on-surface border border-outline-strong rounded font-body text-body font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:bg-surface-elevated">
+        <svg class="w-[20px] h-[20px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.56-5.15 3.56-8.66z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.11A12 12 0 0 0 12 24z"></path>
+          <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.11z"></path>
+          <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.11c.95-2.84 3.6-4.95 6.72-4.95z"></path>
+        </svg>
+        <span data-design-text-token="body">Lanjutkan dengan Google</span>
+      </button>
+
+      <!-- Divider Row with "atau" -->
+      <div class="flex items-center gap-md">
+        <div class="flex-1 h-[1px] bg-outline"></div>
+        <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">atau</span>
+        <div class="flex-1 h-[1px] bg-outline"></div>
+      </div>
+
+      <!-- Email & Password Form -->
+      <form class="flex flex-col gap-md" action="../tracking/Tracking.html">
+        <div class="flex flex-col gap-sm">
+          <label for="login-email" class="sr-only">Email</label>
+          <input id="login-email" type="email" placeholder="Email" autocomplete="email" class="w-full min-h-touch-target bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded px-md font-body text-body focus:border-primary focus:ring-0">
+
+          <div class="relative flex items-center">
+            <label for="login-password" class="sr-only">Kata sandi</label>
+            <input id="login-password" type="password" placeholder="Kata sandi" autocomplete="current-password" class="w-full min-h-touch-target bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded pl-md pr-[56px] font-body text-body focus:border-primary focus:ring-0">
+            <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" class="absolute right-0 min-h-touch-target min-w-[56px] inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Orange Button: Masuk -->
+        <button type="submit" class="w-full min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-title font-bold inline-flex items-center justify-center transition-colors duration-state-change hover:opacity-90">
+          <span data-design-text-token="title">Masuk</span>
+        </button>
+      </form>
+
+      <!-- Text Link Row: Belum punya akun? Daftar -->
+      <div class="text-center">
+        <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Belum punya akun?</span>
+        <a href="#" class="font-caption text-caption font-bold text-primary ml-xs hover:underline" data-design-text-token="caption">Daftar</a>
+      </div>
+
+    </main>
+
+    <!-- Bottom Subtle Text Button: Lanjut tanpa akun -->
+    <footer class="pt-md text-center">
+      <a href="../tracking/Tracking.html" class="min-h-touch-target px-lg inline-flex items-center justify-center font-body text-body text-on-surface-variant hover:text-on-background rounded transition-colors duration-state-change">
+        <span data-design-text-token="body">Lanjut tanpa akun</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('login-password');
+      var btn = document.getElementById('toggle-password-btn');
+      var icon = document.getElementById('toggle-password-icon');
+
+      btn.addEventListener('click', function () {
+        var isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+    })();
+  </script>
+
+
+</body></html>

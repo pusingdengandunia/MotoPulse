@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan (Siang) — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .day-ground { background-color: #F2F3F5; color: #14161A; }
+    .day-card { background-color: #FFFFFF; color: #14161A; border-color: #D8DCE3; }
+    .day-elevated { background-color: #EBEEF3; color: #14161A; border-color: #D8DCE3; }
+    .day-outline-strong { border-color: #B4BAC6; }
+    .day-divider { border-color: #E2E5EA; }
+    .day-muted { color: #4A4F5A; }
+    .day-accent-text { color: #A83E00; }
+    .day-danger { color: #C92A30; }
+  </style>
+</head>
+<body class="day-ground font-body">
+  <div class="min-h-[884px] day-ground flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Back Arrow and Title -->
+    <header class="px-md py-sm border-b day-divider flex items-center gap-sm day-card sticky top-0 z-20">
+      <a href="../garage-light/GarageLight.html" aria-label="Kembali" class="min-h-touch-target min-w-[56px] -ml-sm rounded inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title" data-design-text-token="title">Pengaturan</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md py-md flex flex-col gap-lg">
+
+      <!-- Section 1: Tampilan -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Tampilan</h2>
+        <div class="day-card border rounded p-md flex flex-col gap-sm">
+          <span class="font-body text-body font-bold" data-design-text-token="body">Tema</span>
+          <div id="theme-segmented" role="group" aria-label="Pilih tema" class="grid grid-cols-3 gap-xs day-ground p-xs rounded border day-divider">
+            <button type="button" data-theme="otomatis" class="theme-option min-h-[44px] rounded font-caption text-caption day-card transition-colors duration-state-change">
+              Otomatis
+            </button>
+            <button type="button" data-theme="terang" aria-pressed="true" class="theme-option min-h-[44px] rounded font-caption text-caption font-bold bg-primary text-on-primary transition-colors duration-state-change">
+              Terang
+            </button>
+            <button type="button" data-theme="gelap" class="theme-option min-h-[44px] rounded font-caption text-caption day-card transition-colors duration-state-change">
+              Gelap
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Berkendara -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Berkendara</h2>
+        <div class="day-card border rounded p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-body font-bold" data-design-text-token="body">Mode Saku</span>
+            <span class="font-caption text-caption day-muted" data-design-text-token="caption">Matikan layar saat HP tertutup selama perjalanan</span>
+          </div>
+          <button id="pocket-mode-switch" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Mode Saku" class="w-[52px] h-[32px] rounded-full bg-primary p-[4px] flex items-center justify-end shrink-0 transition-colors duration-state-change">
+            <span class="w-[24px] h-[24px] rounded-full bg-white block"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Akun (Signed-in + Guest Second State) -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Akun</h2>
+
+        <!-- Signed-in Account Card -->
+        <div class="day-card border rounded divide-y day-divider">
+          <div class="p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-[44px] h-[44px] rounded-full day-elevated border flex items-center justify-center shrink-0">
+                <span class="font-body text-body font-bold day-accent-text">BS</span>
+              </div>
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-body text-body font-bold truncate" data-design-text-token="body">Budi Santoso</span>
+                <span class="font-caption text-caption day-muted truncate" data-design-text-token="caption">budi@gmail.com</span>
+              </div>
+            </div>
+            <button type="button" class="min-h-touch-target px-md bg-transparent day-danger rounded font-body text-body font-bold shrink-0 transition-colors duration-state-change">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Variant State -->
+        <div class="day-card border rounded p-md flex flex-col gap-sm">
+          <span class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Akun (Mode Tamu)</span>
+          <a href="../login-light/LoginLight.html" class="w-full min-h-touch-target px-lg day-card border day-outline-strong rounded font-body text-body font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:border-primary">
+            <svg class="w-[20px] h-[20px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.56-5.15 3.56-8.66z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.11A12 12 0 0 0 12 24z"></path>
+              <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.11z"></path>
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.11c.95-2.84 3.6-4.95 6.72-4.95z"></path>
+            </svg>
+            <span data-design-text-token="body">Masuk dengan Google</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 4: Tentang -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Tentang</h2>
+        <ul class="day-card border rounded divide-y day-divider">
+          <li>
+            <a href="../privasi-data-light/PrivasiDataLight.html" class="min-h-touch-target p-md flex items-center justify-between gap-md transition-colors duration-state-change">
+              <span class="font-body text-body font-bold" data-design-text-token="body">Privasi dan Data</span>
+              <span class="material-symbols-outlined text-[22px] day-muted" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li class="min-h-touch-target p-md flex items-center justify-between gap-md">
+            <span class="font-body text-body font-bold" data-design-text-token="body">Versi</span>
+            <span class="font-body text-body day-muted tabular-nums" data-design-text-token="body">1.0</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var themeBtns = document.querySelectorAll('.theme-option');
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          themeBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'theme-option min-h-[44px] rounded font-caption text-caption day-card transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'theme-option min-h-[44px] rounded font-caption text-caption font-bold bg-primary text-on-primary transition-colors duration-state-change';
+        });
+      });
+
+      var pocketSwitch = document.getElementById('pocket-mode-switch');
+      pocketSwitch.addEventListener('click', function () {
+        var isOn = pocketSwitch.getAttribute('aria-checked') === 'true';
+        pocketSwitch.setAttribute('aria-checked', String(!isOn));
+        if (!isOn) {
+          pocketSwitch.className = 'w-[52px] h-[32px] rounded-full bg-primary p-[4px] flex items-center justify-end shrink-0 transition-colors duration-state-change';
+          pocketSwitch.firstElementChild.className = 'w-[24px] h-[24px] rounded-full bg-white block';
+        } else {
+          pocketSwitch.className = 'w-[52px] h-[32px] rounded-full day-elevated border day-outline-strong p-[4px] flex items-center justify-start shrink-0 transition-colors duration-state-change';
+          pocketSwitch.firstElementChild.className = 'w-[24px] h-[24px] rounded-full bg-[#4A4F5A] block';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

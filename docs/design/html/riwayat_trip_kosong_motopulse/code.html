@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Trip (Kosong) — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Back Arrow and Title -->
+    <header class="px-md py-sm border-b border-outline flex items-center gap-sm bg-background sticky top-0 z-20">
+      <a href="../tracking/Tracking.html" aria-label="Kembali" class="min-h-touch-target min-w-[56px] -ml-sm rounded inline-flex items-center justify-center text-on-background hover:bg-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title text-on-background" data-design-text-token="title">Riwayat Trip</h1>
+    </header>
+
+    <!-- Empty State -->
+    <main class="flex-1 px-md py-xl flex flex-col items-center justify-center gap-lg text-center">
+      <div class="w-[72px] h-[72px] rounded-full bg-surface border border-outline flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">route</span>
+      </div>
+
+      <p class="font-title text-title text-on-surface" data-design-text-token="title">Belum ada perjalanan</p>
+
+      <a href="../tracking/Tracking.html" class="w-full max-w-xs min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-title font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="title">Mulai Berkendara</span>
+      </a>
+    </main>
+
+  </div>
+
+
+</body></html>

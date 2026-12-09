@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesehatan — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header with Motorcycle Name and Total Odometer -->
+    <header class="px-md py-md border-b border-outline flex items-center justify-between bg-background sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">two_wheeler</span>
+        <div class="flex flex-col">
+          <span class="font-title text-title text-on-background leading-tight" data-design-text-token="title">Honda Vario 125</span>
+          <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Kesehatan Komponen</span>
+        </div>
+      </div>
+      <div class="flex flex-col items-end">
+        <span class="font-caption text-caption text-on-surface-variant uppercase" data-design-text-token="caption">Odometer</span>
+        <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">12.480 km</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md py-md pb-[96px] flex flex-col gap-md">
+
+      <!-- Amber Warning Banner -->
+      <section class="bg-status-near text-on-status-near rounded p-md flex items-center gap-sm" role="status">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">warning</span>
+        <span class="font-body text-body font-bold" data-design-text-token="body">Oli mesin mendekati batas servis</span>
+      </section>
+
+      <!-- Short AI Explanation Card -->
+      <article class="bg-surface border border-outline rounded p-md flex flex-col gap-xs">
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">smart_toy</span>
+          <h2 class="font-caption text-caption text-primary uppercase" data-design-text-token="caption">Saran Mekanik AI</h2>
+        </div>
+        <p class="font-body text-body text-on-surface text-pretty" data-design-text-token="body">
+          Suhu macet Surabaya mempercepat penguapan oli. Segera ganti oli mesin MPX2 sebelum menembus 12.600 km agar tarikan tetap halus dan mesin tidak cepat panas.
+        </p>
+      </article>
+
+      <!-- Four Component Health Rows -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title text-on-background" data-design-text-token="title">Status Komponen</h2>
+
+        <ul class="bg-surface border border-outline rounded divide-y divide-outline">
+          <!-- 1. Oli Mesin (Amber #F5B301) -->
+          <li class="p-md flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-body text-body font-bold text-on-surface" data-design-text-token="body">Oli Mesin</span>
+              <span class="font-title text-title text-status-near tabular-nums" data-design-text-token="title">22%</span>
+            </div>
+            <div class="w-full h-sm bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-status-near w-[22%] rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-caption text-caption text-status-near" data-design-text-token="caption">Segera servis</span>
+              <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Sisa 120 km lagi</span>
+            </div>
+          </li>
+
+          <!-- 2. Kampas Rem (Red #E5484D) -->
+          <li class="p-md flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-body text-body font-bold text-on-surface" data-design-text-token="body">Kampas Rem</span>
+              <span class="font-title text-title text-status-service tabular-nums" data-design-text-token="title">8%</span>
+            </div>
+            <div class="w-full h-sm bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-status-service w-[8%] rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span class="px-sm py-xs rounded bg-status-service text-on-status-service font-caption text-caption" data-design-text-token="caption">Servis sekarang</span>
+              <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Sisa 0 km (lewat 80 km)</span>
+            </div>
+          </li>
+
+          <!-- 3. V-Belt / Rantai (Green #2ECC71) -->
+          <li class="p-md flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-body text-body font-bold text-on-surface" data-design-text-token="body">V-Belt / Rantai</span>
+              <span class="font-title text-title text-status-healthy tabular-nums" data-design-text-token="title">68%</span>
+            </div>
+            <div class="w-full h-sm bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-status-healthy w-[68%] rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-caption text-caption text-status-healthy" data-design-text-token="caption">Sehat</span>
+              <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Sisa 3.720 km lagi</span>
+            </div>
+          </li>
+
+          <!-- 4. Ban (Green #2ECC71) -->
+          <li class="p-md flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-body text-body font-bold text-on-surface" data-design-text-token="body">Ban</span>
+              <span class="font-title text-title text-status-healthy tabular-nums" data-design-text-token="title">84%</span>
+            </div>
+            <div class="w-full h-sm bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-status-healthy w-[84%] rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-caption text-caption text-status-healthy" data-design-text-token="caption">Sehat</span>
+              <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Sisa 5.520 km lagi</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Primary Action (56dp min height for gloves) -->
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-body font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:opacity-90 active:scale-[0.99]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">build</span>
+        <span data-design-text-token="body">Catat Servis Baru</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Navigasi Utama" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline max-w-md mx-auto grid grid-cols-4">
+      <a href="../tracking/Tracking.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">navigation</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Tracking</span>
+      </a>
+      <a href="../kesehatan/Kesehatan.html" aria-current="page" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitor_heart</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Kesehatan</span>
+      </a>
+      <a href="../mekanik-ai/MekanikAI.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Mekanik AI</span>
+      </a>
+      <a href="../garage/Garage.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Garage</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

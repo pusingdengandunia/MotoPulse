@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Trip — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Back Arrow and Title -->
+    <header class="px-md py-sm border-b border-outline flex items-center gap-sm bg-background sticky top-0 z-20">
+      <a href="../tracking/Tracking.html" aria-label="Kembali" class="min-h-touch-target min-w-[56px] -ml-sm rounded inline-flex items-center justify-center text-on-background hover:bg-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title text-on-background" data-design-text-token="title">Riwayat Trip</h1>
+    </header>
+
+    <!-- Main Content: Grouped Trips -->
+    <main class="flex-1 px-md py-md flex flex-col gap-lg">
+
+      <!-- Group: Hari ini -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption text-on-surface-variant uppercase" data-design-text-token="caption">Hari ini</h2>
+        <div class="bg-surface border border-outline rounded divide-y divide-outline">
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <!-- Small Route Thumbnail -->
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 28 L12 18 L22 14 L30 8" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="6" cy="28" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="30" cy="8" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">18,4 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">42 mnt • 26 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">17:45</span>
+          </a>
+
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 26 L18 22 L20 12 L28 8" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="8" cy="26" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="28" cy="8" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">6,8 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">19 mnt • 21 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">07:30</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group: Kemarin -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption text-on-surface-variant uppercase" data-design-text-token="caption">Kemarin</h2>
+        <div class="bg-surface border border-outline rounded divide-y divide-outline">
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 10 L14 14 L18 24 L29 26" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="7" cy="10" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="29" cy="26" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">14,2 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">31 mnt • 27 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">18:10</span>
+          </a>
+
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M28 28 L20 20 L14 16 L8 8" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="28" cy="28" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="8" cy="8" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">9,5 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">22 mnt • 26 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">08:05</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group: 3 Des 2026 -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-caption text-caption text-on-surface-variant uppercase" data-design-text-token="caption">3 Des 2026</h2>
+        <div class="bg-surface border border-outline rounded divide-y divide-outline">
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 22 L15 24 L22 14 L29 10" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="6" cy="22" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="29" cy="10" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">16,8 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">34 mnt • 30 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">16:50</span>
+          </a>
+
+          <a href="../detail-trip/DetailTrip.html" class="p-md flex items-center justify-between gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-[48px] h-[48px] rounded bg-background border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 8 L14 16 L24 20 L28 28" stroke="#FF6B1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="10" cy="8" r="2.5" fill="#F0F0F6"></circle>
+                  <circle cx="28" cy="28" r="3" fill="#FF6B1A"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">11,2 km</span>
+                <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">25 mnt • 27 km/j</span>
+              </div>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">07:15</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

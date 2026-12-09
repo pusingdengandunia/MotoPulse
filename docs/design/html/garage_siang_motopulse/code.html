@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage (Siang) — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .day-ground { background-color: #F2F3F5; color: #14161A; }
+    .day-card { background-color: #FFFFFF; color: #14161A; border-color: #D8DCE3; }
+    .day-elevated { background-color: #EBEEF3; color: #14161A; border-color: #D8DCE3; }
+    .day-divider { border-color: #E2E5EA; }
+    .day-muted { color: #4A4F5A; }
+    .day-accent-text { color: #C84D00; }
+  </style>
+</head>
+<body class="day-ground font-body">
+  <div class="min-h-[884px] day-ground flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-md py-md border-b day-divider flex items-center justify-between day-card sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">speed</span>
+        <span class="font-title text-title" data-design-text-token="title">MotoPulse</span>
+      </div>
+      <div class="flex items-center gap-xs">
+        <div class="flex items-center gap-xs px-sm py-xs day-ground border day-divider rounded whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">two_wheeler</span>
+          <span class="font-caption text-caption tabular-nums" data-design-text-token="caption">Vario 125 · 12.480 km</span>
+        </div>
+        <a href="../riwayat-trip-light/RiwayatTripLight.html" aria-label="Riwayat Trip" class="min-h-[48px] min-w-[48px] rounded inline-flex items-center justify-center day-muted transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+        </a>
+        <a href="../pengaturan-light/PengaturanLight.html" aria-label="Pengaturan" class="min-h-[48px] min-w-[48px] -mr-sm rounded inline-flex items-center justify-center day-muted transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md py-md pb-[96px] flex flex-col gap-md">
+
+      <!-- Motorcycle Profile Card -->
+      <section class="day-card border rounded p-md flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-[48px] h-[48px] rounded day-elevated border flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px] text-primary" aria-hidden="true">two_wheeler</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h1 class="font-title text-title" data-design-text-token="title">Honda Vario 125</h1>
+              <span class="font-caption text-caption day-muted" data-design-text-token="caption">Tipe: Matic · L 4829 AB · Surabaya</span>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Edit profil motor" class="min-h-touch-target min-w-[56px] day-elevated border rounded inline-flex items-center justify-center transition-colors duration-state-change hover:border-primary">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">edit</span>
+          </button>
+        </div>
+
+        <div class="pt-md border-t day-divider flex items-baseline justify-between">
+          <span class="font-caption text-caption day-muted uppercase" data-design-text-token="caption">Odometer Total</span>
+          <div class="flex items-baseline gap-xs">
+            <span class="font-numeral text-numeral-mobile tabular-nums" data-design-text-token="numeral-mobile">12.480</span>
+            <span class="font-caption text-caption day-muted" data-design-text-token="caption">km</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prominent Catat Servis Button (min 56dp for gloves) -->
+      <button id="open-service-sheet-btn" type="button" class="w-full min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-title font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:opacity-90 active:scale-[0.99]">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">build</span>
+        <span data-design-text-token="title">Catat Servis</span>
+      </button>
+
+      <!-- Service History List -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title" data-design-text-token="title">Riwayat Servis</h2>
+          <span id="service-count" class="font-caption text-caption day-muted tabular-nums" data-design-text-token="caption">3 Catatan</span>
+        </div>
+
+        <ul id="service-history-list" class="day-card border rounded divide-y day-divider">
+          <li class="p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">oil_barrel</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold" data-design-text-token="body">Oli Mesin</span>
+                <span class="font-caption text-caption day-muted" data-design-text-token="caption">12 Nov 2026</span>
+              </div>
+            </div>
+            <span class="font-body text-body font-bold tabular-nums" data-design-text-token="body">10.600 km</span>
+          </li>
+          <li class="p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">settings</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold" data-design-text-token="body">V-Belt / Rantai</span>
+                <span class="font-caption text-caption day-muted" data-design-text-token="caption">18 Sep 2026</span>
+              </div>
+            </div>
+            <span class="font-body text-body font-bold tabular-nums" data-design-text-token="body">8.200 km</span>
+          </li>
+          <li class="p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">disc_full</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-body font-bold" data-design-text-token="body">Kampas Rem</span>
+                <span class="font-caption text-caption day-muted" data-design-text-token="caption">04 Jul 2026</span>
+              </div>
+            </div>
+            <span class="font-body text-body font-bold tabular-nums" data-design-text-token="body">4.200 km</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Link to Privasi dan Data -->
+      <a href="../privasi-data-light/PrivasiDataLight.html" class="min-h-touch-target day-card border rounded p-md flex items-center justify-between gap-md transition-colors duration-state-change hover:border-primary">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-[22px] day-muted" aria-hidden="true">shield</span>
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-body font-bold" data-design-text-token="body">Privasi dan Data</span>
+            <span class="font-caption text-caption day-muted" data-design-text-token="caption">Penyimpanan lokal, data AI, dan izin perangkat</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[22px] day-muted" aria-hidden="true">chevron_right</span>
+      </a>
+
+    </main>
+
+    <!-- Bottom Sheet: Catat Servis -->
+    <div id="service-sheet-backdrop" class="hidden fixed inset-0 z-40 bg-black/40 flex items-end justify-center">
+      <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-md day-card border-t rounded-t p-md flex flex-col gap-md">
+        <div class="flex items-center justify-between border-b day-divider pb-sm">
+          <h2 id="sheet-title" class="font-title text-title" data-design-text-token="title">Pilih Komponen Servis</h2>
+          <button id="close-service-sheet-btn" type="button" aria-label="Tutup" class="min-h-touch-target min-w-[56px] day-muted inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" data-component-choice="Oli Mesin" class="component-choice min-h-touch-target px-md bg-primary text-on-primary rounded font-body text-body font-bold flex items-center justify-center">
+            Oli Mesin
+          </button>
+          <button type="button" data-component-choice="Kampas Rem" class="component-choice min-h-touch-target px-md day-elevated border rounded font-body text-body font-bold flex items-center justify-center">
+            Kampas Rem
+          </button>
+          <button type="button" data-component-choice="V-Belt / Rantai" class="component-choice min-h-touch-target px-md day-elevated border rounded font-body text-body font-bold flex items-center justify-center">
+            V-Belt / Rantai
+          </button>
+          <button type="button" data-component-choice="Ban" class="component-choice min-h-touch-target px-md day-elevated border rounded font-body text-body font-bold flex items-center justify-center">
+            Ban
+          </button>
+        </div>
+
+        <button id="confirm-service-btn" type="button" class="w-full min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-title font-bold inline-flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check</span>
+          <span>Simpan Servis</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-30 day-card border-t day-divider max-w-md mx-auto grid grid-cols-4">
+      <a href="../tracking-daytime/TrackingDaytime.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs day-muted">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">navigation</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Tracking</span>
+      </a>
+      <a href="../kesehatan-light/KesehatanLight.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs day-muted">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">monitor_heart</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Kesehatan</span>
+      </a>
+      <a href="../mekanik-ai-light/MekanikAILight.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs day-muted">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Mekanik AI</span>
+      </a>
+      <a href="../garage-light/GarageLight.html" aria-current="page" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs day-accent-text">
+        <span class="material-symbols-outlined text-[24px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Garage</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var backdrop = document.getElementById('service-sheet-backdrop');
+      var openBtn = document.getElementById('open-service-sheet-btn');
+      var closeBtn = document.getElementById('close-service-sheet-btn');
+      var confirmBtn = document.getElementById('confirm-service-btn');
+      var listEl = document.getElementById('service-history-list');
+      var countEl = document.getElementById('service-count');
+      var choiceBtns = document.querySelectorAll('.component-choice');
+      var selectedComponent = 'Oli Mesin';
+
+      openBtn.addEventListener('click', function () {
+        backdrop.classList.remove('hidden');
+      });
+
+      closeBtn.addEventListener('click', function () {
+        backdrop.classList.add('hidden');
+      });
+
+      choiceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedComponent = btn.getAttribute('data-component-choice');
+          choiceBtns.forEach(function (b) {
+            b.className = 'component-choice min-h-touch-target px-md day-elevated border rounded font-body text-body font-bold flex items-center justify-center';
+          });
+          btn.className = 'component-choice min-h-touch-target px-md bg-primary text-on-primary rounded font-body text-body font-bold flex items-center justify-center';
+        });
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        var li = document.createElement('li');
+        li.className = 'p-md flex items-center justify-between gap-md';
+        li.innerHTML = '<div class="flex items-center gap-md"><span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">build</span><div class="flex flex-col gap-xs"><span class="font-body text-body font-bold"></span><span class="font-caption text-caption day-muted">06 Des 2026</span></div></div><span class="font-body text-body font-bold tabular-nums">12.480 km</span>';
+        li.querySelector('span.font-body').textContent = selectedComponent;
+        listEl.insertBefore(li, listEl.firstChild);
+        countEl.textContent = listEl.children.length + ' Catatan';
+        backdrop.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

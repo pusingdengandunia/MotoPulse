@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking — MotoPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F0F0F6',
+        'surface': '#1A1D23',
+        'on-surface': '#F0F0F6',
+        'surface-elevated': '#22262E',
+        'on-surface-elevated': '#F0F0F6',
+        'surface-muted': '#14171C',
+        'on-surface-muted': '#AAABB0',
+        'on-surface-variant': '#9CA0AA',
+        'primary': '#FF6B1A',
+        'on-primary': '#0F1115',
+        'primary-tint': '#2A170F',
+        'on-primary-tint': '#FF8C58',
+        'outline': '#2A2E37',
+        'outline-strong': '#3B404C',
+        'status-healthy': '#2ECC71',
+        'on-status-healthy': '#0F1115',
+        'status-near': '#F5B301',
+        'on-status-near': '#0F1115',
+        'status-service': '#E5484D',
+        'on-status-service': '#181818',
+      },
+      borderRadius: {
+        'DEFAULT': '12px',
+        'sm': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'touch-target': '56px',
+      },
+      fontFamily: {
+        'numeral': ['"Barlow"', 'sans-serif'],
+        'title': ['"Barlow"', 'sans-serif'],
+        'body': ['"Barlow"', 'sans-serif'],
+        'caption': ['"Barlow"', 'sans-serif'],
+      },
+      fontSize: {
+        'numeral': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'numeral-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'body': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="relative min-h-[884px] bg-background text-on-background flex flex-col max-w-md mx-auto overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen Dark Map Layer -->
+    <div class="absolute inset-0 z-0 bg-background" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 390 884" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Base Ground -->
+        <rect width="390" height="884" fill="#0F1115"></rect>
+
+        <!-- Urban City Blocks -->
+        <rect x="20" y="140" width="90" height="110" rx="6" fill="#14171C"></rect>
+        <rect x="130" y="120" width="110" height="90" rx="6" fill="#14171C"></rect>
+        <rect x="260" y="150" width="110" height="120" rx="6" fill="#14171C"></rect>
+        <rect x="16" y="280" width="100" height="140" rx="6" fill="#14171C"></rect>
+        <rect x="140" y="240" width="95" height="130" rx="6" fill="#14171C"></rect>
+        <rect x="265" y="300" width="105" height="110" rx="6" fill="#14171C"></rect>
+        <rect x="24" y="450" width="110" height="125" rx="6" fill="#14171C"></rect>
+        <rect x="160" y="400" width="90" height="140" rx="6" fill="#14171C"></rect>
+        <rect x="270" y="440" width="100" height="130" rx="6" fill="#14171C"></rect>
+        <rect x="18" y="605" width="120" height="130" rx="6" fill="#14171C"></rect>
+        <rect x="160" y="575" width="100" height="140" rx="6" fill="#14171C"></rect>
+        <rect x="280" y="600" width="95" height="135" rx="6" fill="#14171C"></rect>
+
+        <!-- Kali Mas River -->
+        <path d="M 330 -10 C 310 180, 345 360, 315 540 C 295 660, 325 780, 340 900" stroke="#18202C" stroke-width="26" fill="none" stroke-linecap="round"></path>
+
+        <!-- Secondary Streets -->
+        <path d="M -10 260 L 400 285" stroke="#1A1D23" stroke-width="6" fill="none"></path>
+        <path d="M -10 430 L 400 415" stroke="#1A1D23" stroke-width="6" fill="none"></path>
+        <path d="M -10 585 L 400 605" stroke="#1A1D23" stroke-width="6" fill="none"></path>
+        <path d="M 125 -10 L 145 890" stroke="#1A1D23" stroke-width="6" fill="none"></path>
+        <path d="M 255 -10 L 245 890" stroke="#1A1D23" stroke-width="6" fill="none"></path>
+
+        <!-- Major Arterial Roads (Surabaya) -->
+        <path d="M 60 890 L 95 650 L 145 510 L 195 360 L 220 210 L 250 -10" stroke="#22262E" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M -10 510 L 400 500" stroke="#22262E" stroke-width="12" fill="none"></path>
+        <path d="M -10 350 L 400 370" stroke="#22262E" stroke-width="10" fill="none"></path>
+
+        <!-- Road Centerline Hairlines -->
+        <path d="M 60 890 L 95 650 L 145 510 L 195 360 L 220 210 L 250 -10" stroke="#2A2E37" stroke-width="1" stroke-dasharray="6 6" fill="none"></path>
+
+        <!-- Street Labels -->
+        <text x="24" y="342" fill="#9CA0AA" font-family="Barlow, sans-serif" font-size="11" font-weight="600" letter-spacing="0.4">JL. RAYA DARMO</text>
+        <text x="256" y="492" fill="#9CA0AA" font-family="Barlow, sans-serif" font-size="11" font-weight="600" letter-spacing="0.4">JL. KERTAJAYA</text>
+        <text x="36" y="660" fill="#9CA0AA" font-family="Barlow, sans-serif" font-size="11" font-weight="600" letter-spacing="0.4" transform="rotate(-78 36 660)">JL. AHMAD YANI</text>
+
+        <!-- Orange Route Polyline -->
+        <path d="M 95 720 L 95 650 L 145 510 L 195 360 L 270 364 L 285 240" stroke="#FF6B1A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+
+        <!-- Destination Pin -->
+        <circle cx="285" cy="240" r="8" fill="#1A1D23" stroke="#FF6B1A" stroke-width="3"></circle>
+
+        <!-- Motorcycle Arrow Marker (Current Position) -->
+        <g transform="translate(172, 430) rotate(22)">
+          <circle cx="0" cy="0" r="22" fill="#2A170F" opacity="0.85"></circle>
+          <circle cx="0" cy="0" r="15" fill="#FF6B1A"></circle>
+          <path d="M 0 -9 L 7 7 L 0 4 L -7 7 Z" fill="#0F1115"></path>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Telemetry Overlay -->
+    <header class="relative z-10 px-md pt-md flex flex-col gap-sm">
+      <div class="bg-surface border border-outline rounded p-md flex flex-col gap-sm">
+        <!-- Compact Status Row -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">navigation</span>
+            <span class="font-caption text-caption text-on-surface-variant uppercase" data-design-text-token="caption">Surabaya · Vario 125</span>
+          </div>
+          <span id="ride-state-badge" class="font-caption text-caption text-primary uppercase" data-design-text-token="caption">Siap Rekam</span>
+        </div>
+
+        <!-- Live Speed in Very Large Numerals -->
+        <div class="flex items-baseline justify-between border-b border-outline pb-sm">
+          <div class="flex items-baseline gap-sm">
+            <span id="speed-value" class="font-numeral text-numeral-mobile text-on-surface tabular-nums leading-none" style="font-size: 56px; line-height: 1;" data-design-text-token="numeral-mobile">0</span>
+            <span class="font-title text-title text-on-surface-variant" data-design-text-token="title">km/jam</span>
+          </div>
+          <span class="font-caption text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Odo 12.480 km</span>
+        </div>
+
+        <!-- Compact Row: Distance, Duration, Average Speed -->
+        <div class="grid grid-cols-3 gap-sm pt-xs">
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Jarak</span>
+            <span id="trip-distance" class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">0,0 km</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Durasi</span>
+            <span id="trip-duration" class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">00:00</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption text-caption text-on-surface-variant" data-design-text-token="caption">Rata-rata</span>
+            <span id="avg-speed" class="font-body text-body font-bold text-on-surface tabular-nums" data-design-text-token="body">0 km/jam</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Spacer to push action button to bottom -->
+    <main class="relative z-10 flex-1 pointer-events-none"></main>
+
+    <!-- Bottom Controls: My Location FAB + Ride Action Button (above 4-tab Bottom Nav) -->
+    <div class="relative z-20 px-md pb-[80px] pt-sm flex flex-col gap-md">
+      <!-- Circular My Location Button (52dp, right-aligned, filled orange in follow state) -->
+      <div class="flex justify-end">
+        <button id="my-location-btn" type="button" aria-label="Pusatkan lokasi motor" aria-pressed="true" class="w-[52px] h-[52px] rounded-full bg-primary text-on-primary inline-flex items-center justify-center transition-colors duration-state-change hover:opacity-90 active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="toggle-ride-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-touch-target px-lg bg-primary text-on-primary rounded font-title text-title font-bold inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:opacity-90 active:scale-[0.99]">
+        <span id="toggle-ride-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
+        <span id="toggle-ride-label" data-design-text-token="title">Mulai Berkendara</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Navigasi Utama" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline max-w-md mx-auto grid grid-cols-4">
+      <a href="../tracking/Tracking.html" aria-current="page" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">navigation</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Tracking</span>
+      </a>
+      <a href="../kesehatan/Kesehatan.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">monitor_heart</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Kesehatan</span>
+      </a>
+      <a href="../mekanik-ai/MekanikAI.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Mekanik AI</span>
+      </a>
+      <a href="../garage/Garage.html" class="min-h-touch-target py-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span class="font-caption text-caption" data-design-text-token="caption">Garage</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-ride-btn');
+      var icon = document.getElementById('toggle-ride-icon');
+      var label = document.getElementById('toggle-ride-label');
+      var badge = document.getElementById('ride-state-badge');
+      var speedEl = document.getElementById('speed-value');
+      var distEl = document.getElementById('trip-distance');
+      var durEl = document.getElementById('trip-duration');
+      var avgEl = document.getElementById('avg-speed');
+      var active = false;
+
+      btn.addEventListener('click', function () {
+        active = !active;
+        if (active) {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-status-service', 'text-on-status-service');
+          icon.textContent = 'stop';
+          label.textContent = 'Selesai Berkendara';
+          badge.textContent = 'MEREKAM';
+          speedEl.textContent = '52';
+          distEl.textContent = '4,2 km';
+          durEl.textContent = '08:14';
+          avgEl.textContent = '38 km/jam';
+        } else {
+          btn.classList.remove('bg-status-service', 'text-on-status-service');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          icon.textContent = 'play_arrow';
+          label.textContent = 'Mulai Berkendara';
+          badge.textContent = 'SIAP REKAM';
+          speedEl.textContent = '0';
+          distEl.textContent = '0,0 km';
+          durEl.textContent = '00:00';
+          avgEl.textContent = '0 km/jam';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
