@@ -1,8 +1,21 @@
 # MotoPulse
 
-MotoPulse adalah proyek Android untuk pelacakan perjalanan motor, pengingat servis, dan asisten mekanik AI. Aplikasi menggunakan Java, satu Activity dengan Navigation Component, XML Views, ViewBinding, Material Components, dan Room. Garage menyimpan profil motor dan riwayat servis di perangkat.
+MotoPulse adalah proyek Android untuk pelacakan perjalanan motor, pengingat servis, dan asisten mekanik AI. Aplikasi menggunakan Java, satu Activity dengan Navigation Component, XML Views, ViewBinding, Material Components, dan Room. Section Garage akan menyimpan profil motor dan riwayat servis di perangkat.
 
-## Build debug
+## Panduan Pengembangan (Development Setup)
+
+Ikuti langkah-langkah berikut untuk menjalankan project ini di lingkungan lokal Anda:
+
+1. **Konfigurasi API Key**
+   Siapkan dan aktifkan API untuk **Gemini** dan **Google Maps** melalui akun [Google Cloud Console](https://console.cloud.google.com/) masing-masing.
+
+2. **Tambahkan API Key ke Project**
+   Buka (atau buat jika belum ada) file `local.properties` di root direktori project, lalu masukkan API key Anda menggunakan format berikut:
+   ```properties
+   MAPS_API_KEY=YOUR_GMAPS_API_KEY
+   GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+   
+## How to Debug
 
 1. Buka direktori proyek di Android Studio. Gunakan JDK 17 atau lebih baru untuk Gradle dan pasang Android SDK Platform 37 melalui SDK Manager.
 2. Sinkronkan Gradle, lalu jalankan konfigurasi `app` pada perangkat atau emulator Android 8.0 (API 26) atau lebih baru.
@@ -15,7 +28,7 @@ Buka **Garage → Pengaturan** untuk memilih **Otomatis**, **Terang**, atau **Ge
 ## Google Maps
 
 1. Di proyek Google Cloud dengan billing aktif, aktifkan **Maps SDK for Android**.
-2. Dari root proyek, jalankan `.\gradlew.bat :app:signingReport`. Salin **SHA1** dari varian yang akan diuji, biasanya `debug`. Varian release memakai SHA-1 sertifikat yang benar-benar menandatangani APK.
+2. Dari root proyek, jalankan `.\gradlew.bat :app:signingReport`. 
 3. Buat API key. Pada **Application restrictions**, pilih **Android apps** dan masukkan package `com.motopulse.app` beserta SHA-1 tersebut. Pada **API restrictions**, pilih **Maps SDK for Android**. Tambahkan pasangan package dan SHA-1 lain bila tim menggunakan sertifikat berbeda.
 4. Tambahkan `MAPS_API_KEY=<key Google Maps>` ke `local.properties` di root proyek, lalu build dan instal ulang APK. Gradle meneruskan nilai tersebut ke manifest lewat placeholder. `local.properties` diabaikan Git.
 
