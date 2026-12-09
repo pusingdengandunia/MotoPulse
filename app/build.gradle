@@ -2,6 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
+def localProperties = new Properties()
+def localPropertiesText = providers.fileContents(rootProject.layout.projectDirectory.file('local.properties'))
+        .asText.orElse('').get()
+localProperties.load(new StringReader(localPropertiesText))
+
 android {
     namespace = 'com.motopulse.app'
     compileSdk = 37
@@ -12,6 +17,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = '0.1.0'
+        testInstrumentationRunner 'com.motopulse.app.test.TripScenarioInstrumentation'
+        manifestPlaceholders['MAPS_API_KEY'] = localProperties.getProperty('MAPS_API_KEY', '').trim()
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments += ['room.schemaLocation': "$projectDir/schemas"]
@@ -31,6 +38,8 @@ android {
 
 dependencies {
     implementation 'com.google.android.material:material:1.14.0'
+    implementation 'com.google.android.gms:play-services-maps:19.2.0'
+    implementation 'com.google.android.gms:play-services-location:21.4.0'
     implementation 'androidx.navigation:navigation-fragment:2.9.8'
     implementation 'androidx.navigation:navigation-ui:2.9.8'
     implementation 'androidx.room:room-runtime:2.8.5'

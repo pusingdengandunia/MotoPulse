@@ -10,9 +10,16 @@ public final class Constants {
     public static final float GPS_MIN_MOVEMENT_METERS = 3;
     public static final float GPS_MIN_MOVING_SPEED_KMH = 1;
     public static final float GPS_BEARING_MIN_SPEED_KMH = 5;
+    public static final long GPS_FIX_MAX_AGE_MILLIS = 10_000;
+    public static final float METERS_PER_SECOND_TO_KMH = 3.6f;
+    public static final float COMPASS_LOW_PASS_ALPHA = 0.15f;
+    public static final float HEADING_SMOOTHING_ALPHA = 0.22f;
+    public static final float TRACKING_MAP_ZOOM = 17f;
     public static final long TRACK_POINT_FLUSH_INTERVAL_MILLIS = 10_000;
     public static final int TRACK_POINT_FLUSH_LIMIT = 50;
-    public static final int ROUTE_RENDER_TARGET_POINTS = 5_000;
+    public static final int ROUTE_RENDER_TARGET_POINTS = 2_000;
+    public static final long TRACKER_TICK_MILLIS = 1_000;
+    public static final double EARTH_RADIUS_METERS = 6_371_000;
     public static final int ODOMETER_DECIMAL_PLACES = 2;
 
     public static final float DARK_THEME_LUX_THRESHOLD = 30;

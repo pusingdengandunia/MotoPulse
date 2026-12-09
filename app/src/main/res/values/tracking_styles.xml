@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="location_notice_size">72dp</dimen>
+    <dimen name="tracking_marker_size">36dp</dimen>
+
+    <style name="Widget.MotoPulse.TrackingStart" parent="Widget.MotoPulse.PrimaryButton">
+        <item name="backgroundTint">@color/tracking_start_background</item>
+        <item name="android:textColor">@color/tracking_start_text</item>
+        <item name="iconTint">@color/tracking_start_text</item>
+        <item name="strokeColor">@color/tracking_start_stroke</item>
+        <item name="strokeWidth">@dimen/divider_width</item>
+    </style>
+</resources>

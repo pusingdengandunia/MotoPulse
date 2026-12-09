@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <View android:id="@+id/trip_divider" style="@style/Widget.MotoPulse.Divider" />
+    <LinearLayout android:id="@+id/trip_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:padding="@dimen/space_md" android:clickable="true" android:focusable="true"
+        android:background="?attr/selectableItemBackground">
+        <com.motopulse.app.ui.TripRouteThumbnail android:id="@+id/thumbnail"
+            android:layout_width="@dimen/trip_thumbnail_size" android:layout_height="@dimen/trip_thumbnail_size"
+            android:background="@drawable/garage_elevated_background" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_weight="1"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:layout_marginHorizontal="@dimen/space_md">
+            <TextView android:id="@+id/distance" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+            <TextView android:id="@+id/metrics" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+        </LinearLayout>
+        <TextView android:id="@+id/time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+    </LinearLayout>
+</LinearLayout>

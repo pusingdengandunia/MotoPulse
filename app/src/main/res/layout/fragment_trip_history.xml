@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include android:id="@+id/top_bar" layout="@layout/top_bar" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+            <LinearLayout android:id="@+id/trip_groups" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:padding="@dimen/space_md" />
+        </androidx.core.widget.NestedScrollView>
+        <LinearLayout android:id="@+id/empty_history" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+            android:layout_gravity="center" android:gravity="center" android:orientation="vertical"
+            android:padding="@dimen/space_lg">
+            <ImageView android:layout_width="@dimen/location_notice_size"
+                android:layout_height="@dimen/location_notice_size" android:scaleType="center"
+                android:src="@drawable/ic_history" android:importantForAccessibility="no"
+                android:tint="@color/colorOnSurfaceVariant" android:background="@drawable/tracking_location_idle" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginVertical="@dimen/space_lg"
+                android:text="@string/trip_history_empty" android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/go_tracking"
+                style="@style/Widget.MotoPulse.PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tracking_start" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

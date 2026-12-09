@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="trip_route_preview_height">280dp</dimen>
+    <dimen name="trip_route_detail_height">300dp</dimen>
+    <dimen name="trip_thumbnail_size">48dp</dimen>
+    <dimen name="trip_route_width">4dp</dimen>
+    <dimen name="trip_thumbnail_line_width">2dp</dimen>
+    <style name="Widget.MotoPulse.TripAction" parent="Widget.MotoPulse.TrackingStart">
+        <item name="backgroundTint">@color/trip_recording_button</item>
+        <item name="android:textColor">@color/trip_recording_text</item>
+        <item name="iconTint">@color/trip_recording_text</item>
+        <item name="strokeColor">@color/trip_recording_stroke</item>
+    </style>
+    <style name="Widget.MotoPulse.TripDelete" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/colorStatusCriticalText</item>
+        <item name="android:textAppearance">@style/TextAppearance.MotoPulse.Body</item>
+    </style>
+</resources>

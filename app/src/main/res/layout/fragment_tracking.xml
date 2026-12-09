@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/tracking_content" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <androidx.fragment.app.FragmentContainerView android:id="@+id/tracking_map" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/telemetry"
+            style="@style/Widget.MotoPulse.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/space_md">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <ImageView android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size"
+                        android:src="@drawable/ic_tracking" android:tint="@color/colorAccentText"
+                        android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/motorcycle_name" android:layout_width="@dimen/weighted_axis"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginHorizontal="@dimen/space_xs"
+                        android:maxLines="1" android:ellipsize="end"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                    <include android:id="@+id/gps_chip" layout="@layout/status_chip"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="@dimen/space_sm"
+                    android:gravity="bottom">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:id="@+id/live_speed" android:text="@string/tracking_speed_zero" android:textColor="@color/colorOnSurfaceVariant"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Numeral.Tracking" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:text="@string/tracking_speed_unit" android:textColor="@color/colorOnSurfaceVariant"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+                    <TextView android:id="@+id/odometer" android:layout_width="@dimen/weighted_axis"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginStart="@dimen/space_sm" android:gravity="end"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                </LinearLayout>
+                <View style="@style/Widget.MotoPulse.Divider" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:baselineAligned="false">
+                    <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tracking_distance"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/live_distance" android:text="@string/tracking_distance_zero"
+                            android:textColor="@color/colorOnSurfaceVariant"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tracking_duration"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/live_duration" android:text="@string/tracking_duration_zero"
+                            android:textColor="@color/colorOnSurfaceVariant"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tracking_average"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/live_average" android:text="@string/tracking_speed_metric_zero"
+                            android:textColor="@color/colorOnSurfaceVariant"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/max_metric"
+                        android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/trip_max" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:id="@+id/live_max" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout android:id="@+id/map_controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+            android:orientation="vertical" android:padding="@dimen/space_md">
+            <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/my_location"
+                android:layout_width="@dimen/location_target" android:layout_height="@dimen/location_target"
+                android:layout_gravity="end" android:layout_marginBottom="@dimen/space_sm"
+                android:background="@drawable/tracking_location_background" android:scaleType="center"
+                android:contentDescription="@string/tracking_location_searching"
+                app:srcCompat="@drawable/ic_my_location" app:tint="@color/tracking_location_icon" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/pause_ride"
+                style="@style/Widget.MotoPulse.SecondaryButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm"
+                android:visibility="gone" android:text="@string/trip_pause" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/start_ride"
+                style="@style/Widget.MotoPulse.TripAction" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:enabled="false" android:text="@string/tracking_start"
+                app:icon="@drawable/ic_play_arrow" app:iconGravity="textStart" />
+        </LinearLayout>
+    </FrameLayout>
+    <include android:id="@+id/tracking_notice" layout="@layout/tracking_notice" />
+</FrameLayout>

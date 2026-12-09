@@ -16,3 +16,19 @@
 - Basis data versi 1 yang dipakai Garage dipertahankan melalui migrasi aditif ke versi 2. Catatan servis tetap memakai tanggal kalender dalam epoch day.
 - Konstanta target sampling GPS memakai rentang 1–2 detik dari PRD. Nama model Flash stabil dipatok ke `gemini-3.8-flash` saat audit. Integrasi GPS, sensor dan Gemini tetap dijadwalkan pada fase masing-masing.
 - Perbedaan Garage yang disengaja mencakup pilihan multi-komponen dan tanggal servis, profil berdasarkan field PRD, serta penempatan tautan Privasi pada fase yang disepakati. Ringkasan motor di header dapat dipotong pada layar sempit agar kedua tombol navigasi tetap dapat digunakan.
+
+## Fase 3 — Peta dan GPS
+
+- Tracking meminta izin presisi setelah profil motor tersedia. Lokasi perkiraan masuk ke layar penjelasan izin. Setelah penolakan, pengguna memberikan izin lewat pengaturan aplikasi.
+- Fix pratinjau menerima akurasi sampai 25 m dan kedaluwarsa setelah 10 detik. Angka perjalanan tetap nol pada state Siap. Tombol Mulai menunjukkan kesiapan GPS, dan aksi perekaman dijadwalkan untuk Fase 4.
+- Compass memakai orientasi bidang layar dan menambahkan deklinasi magnetik berdasarkan fix untuk menyesuaikan utara peta. Jika sumber heading yang diperlukan tidak tersedia, arah terakhir dipertahankan. Bila kecepatan belum tersedia, heading mengambil jalur kecepatan rendah.
+- Kamera mengikuti posisi dan heading pada mode Follow. Pada mode Free, kamera mengikuti gestur pengguna dan panah tetap diperbarui. Posisi dan heading hanya disimpan dalam memori layar.
+- JSON warna peta gelap memakai palet desain dan warna air dari mockup gelap. Judul panel menampilkan nama motor aktual dari Garage.
+
+## Fase 4 — Tracker
+
+- Durasi aktif memakai jam monotonic, termasuk waktu berhenti selama trip tetap aktif. Jeda dan jeda akibat proses mati tidak dihitung. Pemulihan mengembalikan checkpoint terakhir dan mempertahankan status Jeda bila checkpoint terakhir dijeda.
+- Mode aktif memulai foreground service saat layar Tracking terlihat. Android 13+ tetap bisa merekam jika izin notifikasi ditolak, dengan akses ke kontrol dari layar Tracking dan visibilitas notifikasi mengikuti Android.
+- Jarak dihitung antara titik bergerak yang diterima dalam segmen yang sama. Saat provider belum memiliki kecepatan, estimasi memakai dua sampel presisi berurutan. Kecepatan nol yang dilaporkan provider tetap diperlakukan sebagai berhenti.
+- Room bermigrasi dari versi 2 ke 3 untuk menyimpan nomor segmen, sehingga polyline tidak menghubungkan titik sebelum dan setelah jeda atau pemulihan. Titik asli disimpan, dan rendering mengambil maksimal 2.000 titik.
+- Penghapusan detail menghapus trip dan titik rute terkait. Odometer kendaraan tetap merepresentasikan jarak yang telah ditempuh. Kartu Analisis Kesehatan pada Ringkasan Trip memakai placeholder statis.

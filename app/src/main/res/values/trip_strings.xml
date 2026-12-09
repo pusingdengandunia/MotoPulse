@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trip_notification_channel">Perekaman perjalanan</string>
+    <string name="trip_notification_title">MotoPulse merekam perjalanan</string>
+    <string name="trip_pause">Jeda</string>
+    <string name="trip_resume">Lanjut</string>
+    <string name="trip_paused">Dijeda</string>
+    <string name="trip_recording">Merekam</string>
+    <string name="trip_finish">Selesai Berkendara</string>
+    <string name="trip_finish_short">Selesai</string>
+    <string name="trip_start_failed">Perjalanan tidak dapat diproses. Buka Tracking untuk mencoba lagi.</string>
+    <string name="trip_recover_title">Lanjutkan trip yang belum selesai?</string>
+    <string name="trip_recover_detail">Perjalanan tersimpan dapat dilanjutkan dari titik terakhir.</string>
+    <string name="trip_recover_later">Nanti</string>
+    <string name="trip_recover_permission">Izinkan lokasi presisi di Tracking untuk melanjutkan perjalanan.</string>
+    <string name="trip_summary">Ringkasan Trip</string>
+    <string name="trip_detail">Detail Trip</string>
+    <string name="trip_distance">Total Jarak Tempuh</string>
+    <string name="trip_max">Maks</string>
+    <string name="trip_new_odometer">Odometer baru</string>
+    <string name="trip_analysis">Analisis Kesehatan</string>
+    <string name="trip_analysis_placeholder">Analisis kesehatan belum tersedia.</string>
+    <string name="trip_start_time">Waktu Mulai</string>
+    <string name="trip_end_time">Waktu Selesai</string>
+    <string name="trip_history_empty">Belum ada perjalanan</string>
+    <string name="trip_delete">Hapus Trip</string>
+    <string name="trip_delete_title">Hapus perjalanan ini?</string>
+    <string name="trip_delete_message">Rute dan catatan perjalanan ini akan dihapus. Odometer tetap mencerminkan jarak yang telah ditempuh.</string>
+    <string name="trip_cancel">Batal</string>
+    <string name="trip_delete_error">Perjalanan belum dapat dihapus. Coba lagi.</string>
+    <string name="trip_today">Hari ini</string>
+    <string name="trip_yesterday">Kemarin</string>
+    <string name="trip_minutes">%1$d mnt</string>
+    <string name="trip_kmh">%1$s km/jam</string>
+    <string name="trip_history_metrics">%1$s · %2$s</string>
+    <string name="trip_route">Rute perjalanan</string>
+    <string name="trip_route_empty">Rute belum tersedia</string>
+    <string name="trip_missing">Perjalanan tidak ditemukan.</string>
+</resources>

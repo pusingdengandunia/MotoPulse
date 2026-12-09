@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:drawable="@drawable/tracking_location_idle" />
+    <item android:state_selected="true"><shape android:shape="oval">
+        <solid android:color="@color/colorAccent" />
+        <stroke android:width="@dimen/divider_width" android:color="@color/colorOutline" />
+    </shape></item>
+    <item>
+        <layer-list>
+            <item android:drawable="@drawable/tracking_location_idle" />
+            <item android:left="@dimen/divider_width" android:top="@dimen/divider_width"
+                android:right="@dimen/divider_width" android:bottom="@dimen/divider_width">
+                <shape android:shape="oval">
+                    <solid android:color="@color/colorSurface" />
+                    <stroke android:width="@dimen/location_outline" android:color="@color/colorAccent" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

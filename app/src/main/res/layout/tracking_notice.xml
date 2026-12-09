@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:background="@color/colorBackground" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical"
+        android:padding="@dimen/space_lg">
+        <ImageView android:layout_width="@dimen/location_notice_size" android:layout_height="@dimen/location_notice_size"
+            android:background="@drawable/tracking_location_idle" android:scaleType="center"
+            android:src="@drawable/ic_location_off" android:tint="@color/colorOnSurfaceVariant"
+            android:importantForAccessibility="no" />
+        <TextView android:id="@+id/notice_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_marginTop="@dimen/space_lg"
+            android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+        <TextView android:id="@+id/notice_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_marginTop="@dimen/space_sm" android:textColor="@color/colorOnSurfaceVariant"
+            android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/open_settings"
+            style="@style/Widget.MotoPulse.PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/tracking_open_settings" />
+    </LinearLayout>
+</ScrollView>

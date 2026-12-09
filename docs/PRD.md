@@ -101,7 +101,7 @@ Catatan: Accelerometer dan Magnetometer adalah fusi sensor untuk satu fitur komp
 - AC-1.4: **Filter titik GPS**: abaikan titik dengan accuracy lebih dari 25 m. Abaikan perpindahan di bawah 3 m atau saat kecepatan di bawah 1 km/jam, agar jarak tidak membengkak saat berhenti di lampu merah.
 - AC-1.5: Tombol **Jeda** dan **Lanjut** tersedia. Jarak tidak bertambah saat jeda.
 - AC-1.6: Titik rute disimpan ke database tiap 10 detik atau 50 titik, sehingga bila aplikasi tertutup paksa, trip dapat dipulihkan dengan dialog "Lanjutkan trip yang belum selesai?".
-- AC-1.7: Menekan **Selesai Berkendara** menyimpan trip, menambahkan jarak (km, dibulatkan 2 desimal) ke odometer virtual, lalu memicu analisis kesehatan (Bab 5.3) dan menampilkan layar Ringkasan Trip.
+- AC-1.7: Menekan **Selesai Berkendara** menyimpan trip, menambahkan jarak (km, dibulatkan 2 desimal) ke odometer virtual, lalu memicu analisis kesehatan (Bab 5.3) dan menampilkan layar Ringkasan Trip. Pemicu analisis ke Gemini diaktifkan di Fase 6; sebelum itu (Fase 4) kartu analisis memakai placeholder.
 - AC-1.8: **Tombol Lokasi Saya** (lingkaran 52dp, ikon crosshair) di kanan bawah, di atas tombol aksi utama. Mode **Follow** (default saat tracking): kamera mengikuti posisi. Bila pengguna menggeser peta, masuk mode **Free** dan tombol berubah menjadi abu dengan outline oranye. Menekan tombol mengembalikan kamera ke posisi pengguna dan mengaktifkan Follow. Bila izin lokasi belum ada, tombol meminta izin.
 - AC-1.9: Heading ikon motor dan rotasi peta: GPS bearing bila kecepatan 5 km/jam atau lebih, magnetometer bila di bawahnya. Peralihan dihaluskan (interpolasi) agar tidak melompat.
 - AC-1.10: Pengguna dapat mengoreksi odometer manual di Garage (nilai bisa diedit).
@@ -292,12 +292,12 @@ Jarak sejak servis per komponen dihitung dari odometer saat ini dikurangi odomet
 | --- | --- | --- |
 | 1. Fondasi | Proyek Java + XML Views, tema terang/gelap dengan token, navigasi 4 tab, Room dan entitas, file konstanta | Aplikasi berjalan, navigasi dan tema berfungsi |
 | 2. Garage | Profil motor, Catat Servis, riwayat servis, onboarding | AC-4.1 sampai AC-4.4 lulus |
-| 3. Peta dan GPS | Google Maps SDK (SupportMapFragment), API key, izin lokasi, state Siap, Lokasi Saya, kompas dan heading | AC-1.1, AC-1.8, AC-1.9 lulus |
-| 4. Tracker | Foreground Service, filter titik, polyline, jeda/lanjut, simpan trip, pemulihan, odometer, Riwayat Trip | AC-1.2 sampai AC-1.11 lulus |
+| 3. Peta dan GPS | Google Maps SDK (SupportMapFragment), API key, izin lokasi, state Siap, Lokasi Saya, kompas dan heading | AC-1.1, AC-1.8, AC-1.9, AC-6.1 (izin lokasi), AC-6.2 lulus |
+| 4. Tracker | Foreground Service, filter titik, polyline, jeda/lanjut, simpan trip, pemulihan, odometer, Riwayat Trip | AC-1.2 sampai AC-1.11 dan AC-6.1 (izin notifikasi) lulus; pemicu analisis AC-1.7 memakai placeholder |
 | 5. Sensor UX | Light dengan histeresis, Proximity Pocket Mode, pengaturan tema | AC-2.1 sampai AC-2.4 lulus |
 | 6. Gemini | Estimasi kesehatan (JSON, fallback lokal), Dashboard Kesehatan, notifikasi servis | AC-3.1 sampai AC-3.5, AC-3.8, AC-3.9 lulus |
 | 7. Chatbot | UI chat, injeksi konteks, guardrail, error handling | AC-3.6 sampai AC-3.8 lulus |
-| 8. Autentikasi | Google Sign-In (Credential Manager), mode tamu, logout | AC-5.1 sampai AC-5.6 lulus |
+| 8. Autentikasi | Google Sign-In (Credential Manager), mode tamu, logout | AC-5.1 sampai AC-5.6 dan AC-6.3 (halaman Privasi) lulus |
 | 9. Polesan dan uji | Paritas tema, halaman Privasi, uji skenario Bab 11, perbaikan bug | Semua skenario uji lulus di Realme C55 |
 
 Bila waktu mepet, **urutan pemangkasan** (dari yang pertama dipangkas): Login Google (pertahankan mode tamu), Riwayat Trip detail, pemulihan trip tertutup paksa, Pengaturan tema manual. **Jangan pernah dipangkas:** Tracker, peta, odometer, Gemini, Chatbot.
@@ -337,4 +337,3 @@ Bila waktu mepet, **urutan pemangkasan** (dari yang pertama dipangkas): Login Go
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
 | 1.0 | 7 Desember 2026 | PRD final: perbaikan judul dan klaim, penambahan autentikasi, tombol Lokasi Saya, foreground service, filter GPS, spesifikasi Gemini, rencana uji, fase eksekusi |
-

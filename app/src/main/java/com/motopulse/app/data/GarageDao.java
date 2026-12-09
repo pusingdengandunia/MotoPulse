@@ -18,6 +18,9 @@ public interface GarageDao {
     @Query("SELECT * FROM motorcycles WHERE id = :id")
     Motorcycle loadMotorcycle(int id);
 
+    @Query("UPDATE motorcycles SET currentOdometerKm = currentOdometerKm + :distanceKm WHERE id = :id")
+    int addTripDistance(int id, double distanceKm);
+
     @Upsert
     void upsertMotorcycle(Motorcycle motorcycle);
 

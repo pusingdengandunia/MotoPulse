@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tracking_searching">Mencari sinyal GPS...</string>
+    <string name="tracking_gps_ready">GPS siap</string>
+    <string name="tracking_speed_zero">0</string>
+    <string name="tracking_distance_zero">0,0 km</string>
+    <string name="tracking_duration_zero">00:00</string>
+    <string name="tracking_speed_metric_zero">0 km/jam</string>
+    <string name="tracking_speed_unit">km/jam</string>
+    <string name="tracking_distance">Jarak</string>
+    <string name="tracking_duration">Durasi</string>
+    <string name="tracking_average">Rata-rata</string>
+    <string name="tracking_odometer">Odo %1$s km</string>
+    <string name="tracking_start">Mulai Berkendara</string>
+    <string name="tracking_location_follow">Lokasi Saya, mengikuti posisi</string>
+    <string name="tracking_location_free">Lokasi Saya, kembali ke posisi</string>
+    <string name="tracking_location_searching">Lokasi Saya, menunggu GPS</string>
+    <string name="tracking_permission_title">Izin lokasi diperlukan</string>
+    <string name="tracking_permission_detail">Izinkan lokasi presisi agar MotoPulse dapat menampilkan posisi serta merekam rute dan jarak perjalanan.</string>
+    <string name="tracking_open_settings">Buka Pengaturan</string>
+    <string name="tracking_map_unavailable">Peta tidak tersedia</string>
+    <string name="tracking_map_setup">Konfigurasi Google Maps diperlukan untuk menampilkan peta.</string>
+    <string name="tracking_play_services">Google Play services perlu tersedia dan aktif untuk menampilkan peta.</string>
+    <string name="tracking_marker_title">Posisi motor</string>
+</resources>
