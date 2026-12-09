@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorBackground">#0F1115</color>
+    <color name="colorSurface">#1A1D23</color>
+    <color name="colorTopBar">@color/colorBackground</color>
+    <color name="colorOnSurface">#F0F0F6</color>
+    <color name="colorOnSurfaceVariant">#9CA0AA</color>
+    <color name="colorAccentText">#FF6B1A</color>
+    <color name="colorDivider">#2A2E37</color>
+    <color name="colorOutline">#2A2E37</color>
+    <color name="colorOutlineStrong">#3B404C</color>
+    <color name="colorSurfaceElevated">#22262E</color>
+    <color name="colorSelectionBackground">#2A170F</color>
+    <color name="colorOnSelection">#FF8C58</color>
+    <color name="colorStatusGoodText">@color/colorStatusGood</color>
+    <color name="colorStatusWarnText">@color/colorStatusWarn</color>
+    <color name="colorStatusCriticalText">@color/colorStatusCritical</color>
+    <color name="colorProgressTrack">#14171C</color>
+    <color name="colorOnLocationFollow">@color/colorOnAccent</color>
+    <color name="colorLoginAccentText">@color/colorAccentText</color>
+    <color name="colorSettingsAccentText">@color/colorAccentText</color>
+    <color name="colorDangerText">#F25C61</color>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MotoPulse</string>
+    <string name="tracking">Tracking</string>
+    <string name="health">Kesehatan</string>
+    <string name="mechanic">Mekanik AI</string>
+    <string name="garage">Garage</string>
+    <string name="trip_history">Riwayat Trip</string>
+    <string name="settings">Pengaturan</string>
+    <string name="navigate_back">Kembali</string>
+    <string name="edit_profile">Edit profil motor</string>
+    <string name="create_profile">Buat profil motor</string>
+    <string name="profile_required">Tambahkan profil motor untuk mulai menggunakan Tracking.</string>
+    <string name="motorcycle_name">Nama/model motor</string>
+    <string name="motorcycle_type">Tipe motor</string>
+    <string name="odometer_initial">Odometer awal (km)</string>
+    <string name="odometer_current">Odometer saat ini (km)</string>
+    <string name="odometer_total">Odometer Total</string>
+    <string name="save_profile">Simpan Profil</string>
+    <string name="type_automatic">Matic</string>
+    <string name="type_underbone">Bebek</string>
+    <string name="type_sport">Sport</string>
+    <string name="type_format">Tipe: %1$s</string>
+    <string name="km_format">%1$s km</string>
+    <string name="km_unit">km</string>
+    <string name="log_service">Catat Servis</string>
+    <string name="service_history">Riwayat Servis</string>
+    <string name="service_empty">Belum ada catatan servis.</string>
+    <string name="choose_service_components">Pilih Komponen Servis</string>
+    <string name="component_oil">Oli Mesin</string>
+    <string name="component_brakes">Kampas Rem</string>
+    <string name="component_drive">V-Belt/Rantai</string>
+    <string name="component_tires">Ban</string>
+    <string name="service_date">Tanggal servis</string>
+    <string name="save_service">Simpan Servis</string>
+    <string name="error_name_required">Masukkan nama atau model motor.</string>
+    <string name="error_type_required">Pilih tipe motor.</string>
+    <string name="error_odometer">Masukkan odometer nonnegatif dengan maksimal dua angka desimal.</string>
+    <string name="error_components">Pilih minimal satu komponen.</string>
+    <string name="error_service_date">Tanggal servis harus hari ini atau sebelumnya.</string>
+    <string name="error_service_before_latest">Tanggal servis mendahului catatan terbaru untuk salah satu komponen yang dipilih.</string>
+    <string name="error_save">Data belum tersimpan. Coba lagi.</string>
+    <string name="dismiss">Tutup</string>
+    <plurals name="service_count">
+        <item quantity="other">%d catatan</item>
+    </plurals>
+</resources>

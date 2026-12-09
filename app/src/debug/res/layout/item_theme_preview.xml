@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@color/colorBackground">
+    <include android:id="@+id/sample_top_bar" layout="@layout/top_bar" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.MotoPulse.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/odometer_total"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/preview_odometer"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Numeral" />
+                    <include android:id="@+id/status_chip" layout="@layout/status_chip" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/preview_ready" android:textColor="@color/colorAccentText"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm">
+                        <TextView android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/preview_good"
+                            android:textColor="@color/colorStatusGoodText"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/preview_warn"
+                            android:textColor="@color/colorStatusWarnText"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <TextView android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/preview_critical"
+                            android:textColor="@color/colorStatusCriticalText"
+                            android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                    </LinearLayout>
+                </LinearLayout>
+                <include android:id="@+id/service_row" layout="@layout/item_service_record" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton style="@style/Widget.MotoPulse.PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md" android:text="@string/preview_primary"
+            app:icon="@drawable/ic_tracking" app:iconGravity="textStart" />
+        <com.google.android.material.button.MaterialButton style="@style/Widget.MotoPulse.SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm" android:text="@string/preview_secondary" />
+    </LinearLayout>
+    <View style="@style/Widget.MotoPulse.Divider" />
+    <com.google.android.material.bottomnavigation.BottomNavigationView style="@style/Widget.MotoPulse.BottomNavigation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:menu="@menu/main_navigation" />
+    <View style="@style/Widget.MotoPulse.Divider" />
+</LinearLayout>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include android:id="@+id/top_bar" layout="@layout/top_bar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/space_md" android:orientation="vertical">
+            <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/name_input_layout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_md" android:hint="@string/motorcycle_name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/motorcycle_type"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+            <RadioGroup android:id="@+id/type_group"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="@dimen/space_sm">
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/type_automatic"
+                    android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="@dimen/touch_target"
+                    android:text="@string/type_automatic" />
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/type_underbone"
+                    android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="@dimen/touch_target"
+                    android:text="@string/type_underbone" />
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/type_sport"
+                    android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="@dimen/touch_target"
+                    android:text="@string/type_sport" />
+            </RadioGroup>
+            <TextView android:id="@+id/type_error"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite" android:visibility="gone"
+                android:text="@string/error_type_required" android:textColor="@color/colorStatusCritical" />
+            <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/odometer_input_layout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_md" android:hint="@string/odometer_initial">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/odometer_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/save_error" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+                android:layout_marginBottom="@dimen/space_sm" android:textColor="@color/colorStatusCritical"
+                android:text="@string/error_save" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save_button" style="@style/Widget.MotoPulse.PrimaryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_profile" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@color/colorTopBar" android:paddingHorizontal="@dimen/space_md"
+        android:paddingVertical="@dimen/space_md">
+        <ImageView android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size"
+            android:importantForAccessibility="no" app:srcCompat="@drawable/ic_speed"
+            app:tint="@color/colorAccentText" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm" android:text="@string/app_name"
+            android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+        <FrameLayout android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm" android:layout_weight="1">
+            <TextView android:id="@+id/profile_summary" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="end"
+                android:background="@drawable/garage_summary_background" android:ellipsize="end"
+                android:maxLines="1" android:paddingHorizontal="@dimen/space_sm"
+                android:paddingVertical="@dimen/space_xs" android:visibility="gone"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Caption"
+                android:textColor="@color/colorOnSurface" android:fontFeatureSettings="tnum" />
+        </FrameLayout>
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/history_button" style="@style/Widget.MotoPulse.IconButton"
+            android:layout_width="@dimen/profile_icon_size" android:layout_height="@dimen/profile_icon_size"
+            app:tint="@color/colorOnSurfaceVariant"
+            app:srcCompat="@drawable/ic_history" android:contentDescription="@string/trip_history" />
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/settings_button" style="@style/Widget.MotoPulse.IconButton"
+            android:layout_width="@dimen/profile_icon_size" android:layout_height="@dimen/profile_icon_size"
+            app:tint="@color/colorOnSurfaceVariant"
+            app:srcCompat="@drawable/ic_settings" android:contentDescription="@string/settings" />
+    </LinearLayout>
+    <View style="@style/Widget.MotoPulse.Divider" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+            <LinearLayout android:id="@+id/empty_state" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:visibility="gone">
+                <TextView android:id="@+id/empty_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Title" android:text="@string/garage" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/profile_required" android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md">
+                    <com.google.android.material.button.MaterialButton
+                android:id="@+id/create_profile_button" style="@style/Widget.MotoPulse.PrimaryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/create_profile" />
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/profile_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:visibility="gone">
+                <com.google.android.material.card.MaterialCardView style="@style/Widget.MotoPulse.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                            <ImageView android:layout_width="@dimen/profile_icon_size"
+                                android:layout_height="@dimen/profile_icon_size"
+                                android:scaleType="center" android:importantForAccessibility="no"
+                                android:background="@drawable/garage_elevated_background"
+                                app:srcCompat="@drawable/ic_motorcycle" app:tint="@color/colorAccentText" />
+                            <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:layout_marginStart="@dimen/space_sm"
+                                android:orientation="vertical">
+                                <TextView android:id="@+id/motorcycle_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+                                <TextView android:id="@+id/motorcycle_type" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                            </LinearLayout>
+                            <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/edit_button" style="@style/Widget.MotoPulse.IconButton"
+            android:background="@drawable/garage_elevated_background"
+            android:foreground="?attr/selectableItemBackground"
+            app:srcCompat="@drawable/ic_edit" android:contentDescription="@string/edit_profile" />
+                        </LinearLayout>
+                        <View style="@style/Widget.MotoPulse.Divider" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md"
+                            android:text="@string/odometer_total" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="bottom">
+                            <TextView android:id="@+id/odometer" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MotoPulse.Numeral.Mobile" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_sm" android:text="@string/km_unit"
+                                android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md">
+                    <com.google.android.material.button.MaterialButton
+                android:id="@+id/record_service_button" style="@style/Widget.MotoPulse.PrimaryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/log_service" app:icon="@drawable/ic_service" app:iconGravity="textStart" />
+                </FrameLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="@dimen/space_lg">
+                    <TextView android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="@string/service_history" android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+                    <TextView android:id="@+id/service_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+                </LinearLayout>
+                <com.google.android.material.card.MaterialCardView style="@style/Widget.MotoPulse.Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:id="@+id/service_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/space_md"
+                            android:text="@string/service_empty" android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+                        <LinearLayout android:id="@+id/service_rows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

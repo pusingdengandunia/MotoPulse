@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainNavigation" app:startDestination="@id/trackingFragment">
+    <fragment android:id="@+id/trackingFragment"
+        android:name="com.motopulse.app.ui.TrackingGateFragment" android:label="@string/tracking" />
+    <fragment android:id="@+id/healthFragment"
+        android:name="com.motopulse.app.ui.HealthFragment" android:label="@string/health" />
+    <fragment android:id="@+id/mechanicFragment"
+        android:name="com.motopulse.app.ui.MechanicFragment" android:label="@string/mechanic" />
+    <fragment android:id="@+id/garageFragment"
+        android:name="com.motopulse.app.ui.GarageFragment" android:label="@string/garage" />
+    <fragment android:id="@+id/tripHistoryFragment"
+        android:name="com.motopulse.app.ui.PlaceholderFragment" android:label="@string/trip_history" />
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.motopulse.app.ui.SettingsFragment" android:label="@string/settings" />
+    <fragment android:id="@+id/motorcycleProfileFragment"
+        android:name="com.motopulse.app.ui.MotorcycleProfileFragment" android:label="@string/create_profile">
+        <argument android:name="editProfile" app:argType="boolean" android:defaultValue="false" />
+    </fragment>
+    <fragment android:id="@+id/loginFragment"
+        android:name="com.motopulse.app.ui.PlaceholderFragment" android:label="@string/login" />
+    <fragment android:id="@+id/privacyFragment"
+        android:name="com.motopulse.app.ui.PlaceholderFragment" android:label="@string/privacy" />
+    <include app:graph="@navigation/foundation_tools" />
+</navigation>

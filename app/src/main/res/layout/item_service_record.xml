@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <View android:id="@+id/row_divider" style="@style/Widget.MotoPulse.Divider" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/space_md" android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size"
+            android:importantForAccessibility="no" app:srcCompat="@drawable/ic_service" app:tint="@color/colorAccentText" />
+        <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginHorizontal="@dimen/space_md" android:orientation="vertical">
+            <TextView android:id="@+id/component" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+            <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+        </LinearLayout>
+        <TextView android:id="@+id/odometer" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textStyle="bold" android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+    </LinearLayout>
+</LinearLayout>

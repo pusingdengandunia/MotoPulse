@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">#FF6B1A</color>
+    <color name="colorOnAccent">#0F1115</color>
+    <color name="colorStatusGood">#2ECC71</color>
+    <color name="colorStatusWarn">#F5B301</color>
+    <color name="colorStatusCritical">#E5484D</color>
+    <color name="colorBackground">#F2F3F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorTopBar">@color/colorSurface</color>
+    <color name="colorOnSurface">#14161A</color>
+    <color name="colorOnSurfaceVariant">#4A4F5A</color>
+    <color name="colorAccentText">#C84D00</color>
+    <color name="colorDivider">#E2E5EA</color>
+    <color name="colorOutline">#D8DCE3</color>
+    <color name="colorOutlineStrong">#B4BAC6</color>
+    <color name="colorSurfaceElevated">#EBEEF3</color>
+    <color name="colorSelectionBackground">@color/colorAccent</color>
+    <color name="colorOnSelection">@color/colorOnAccent</color>
+    <color name="colorStatusGoodText">#157F42</color>
+    <color name="colorStatusWarnText">#9A6B00</color>
+    <color name="colorStatusCriticalText">#C92A30</color>
+    <color name="colorOnStatusGood">@color/colorOnAccent</color>
+    <color name="colorOnStatusWarn">@color/colorOnAccent</color>
+    <color name="colorOnStatusCritical">#181818</color>
+    <color name="colorProgressTrack">#E5E8EE</color>
+    <color name="colorOnLocationFollow">@color/colorSurface</color>
+    <color name="colorLoginAccentText">#B84400</color>
+    <color name="colorSettingsAccentText">#A83E00</color>
+    <color name="colorDangerText">@color/colorStatusCriticalText</color>
+</resources>

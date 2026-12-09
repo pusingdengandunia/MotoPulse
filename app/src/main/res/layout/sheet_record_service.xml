@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_md">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/choose_service_components" android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+            <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/close_button" style="@style/Widget.MotoPulse.IconButton"
+            app:srcCompat="@drawable/ic_close" android:contentDescription="@string/dismiss" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+            <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical"
+                android:layout_marginEnd="@dimen/space_xs">
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/engine_oil" style="@style/Widget.MotoPulse.ServiceChoice"
+                    android:layout_marginBottom="@dimen/space_sm" android:text="@string/component_oil" />
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/brake_pads" style="@style/Widget.MotoPulse.ServiceChoice"
+                    android:layout_marginBottom="@dimen/space_sm" android:text="@string/component_brakes" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="@dimen/weighted_axis" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical"
+                android:layout_marginStart="@dimen/space_xs">
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/drive" style="@style/Widget.MotoPulse.ServiceChoice"
+                    android:layout_marginBottom="@dimen/space_sm" android:text="@string/component_drive" />
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/tires" style="@style/Widget.MotoPulse.ServiceChoice"
+                    android:layout_marginBottom="@dimen/space_sm" android:text="@string/component_tires" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/service_date"
+            android:layout_marginTop="@dimen/space_sm" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/date_button"
+            style="@style/Widget.MotoPulse.SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:icon="@drawable/ic_calendar" app:iconTint="@color/colorAccentText" />
+        <TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+            android:accessibilityLiveRegion="polite" android:textColor="@color/colorStatusCritical"
+            android:layout_marginVertical="@dimen/space_sm" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save_button" style="@style/Widget.MotoPulse.PrimaryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_service" app:icon="@drawable/ic_service" app:iconGravity="textStart" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

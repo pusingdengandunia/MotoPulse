@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="corner_radius">12dp</dimen>
+    <dimen name="touch_target">56dp</dimen>
+    <dimen name="divider_width">1dp</dimen>
+    <dimen name="flat_elevation">0dp</dimen>
+    <dimen name="weighted_axis">0dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="profile_icon_size">48dp</dimen>
+    <dimen name="title_size">20sp</dimen>
+    <dimen name="body_size">15sp</dimen>
+    <dimen name="caption_size">12sp</dimen>
+    <dimen name="numeral_size">48sp</dimen>
+    <dimen name="title_line_height">26sp</dimen>
+    <dimen name="body_line_height">22sp</dimen>
+    <dimen name="caption_line_height">16sp</dimen>
+    <dimen name="numeral_line_height">52sp</dimen>
+    <dimen name="theme_choice_height">44dp</dimen>
+    <dimen name="location_target">52dp</dimen>
+    <dimen name="location_outline">2dp</dimen>
+    <dimen name="numeral_mobile_size">32sp</dimen>
+    <dimen name="numeral_mobile_line_height">36sp</dimen>
+    <dimen name="tracking_numeral_size">56sp</dimen>
+    <dimen name="trip_summary_numeral_size">52sp</dimen>
+</resources>
