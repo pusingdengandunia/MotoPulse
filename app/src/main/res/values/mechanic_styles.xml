@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.MotoPulse.MechanicSuggestion" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipBackgroundColor">@color/colorSurface</item>
+        <item name="chipStrokeColor">@color/colorOutline</item>
+        <item name="chipStrokeWidth">@dimen/mechanic_outline</item>
+        <item name="chipMinHeight">@dimen/mechanic_suggestion_height</item>
+        <item name="android:textAppearance">@style/TextAppearance.MotoPulse.Caption</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+</resources>

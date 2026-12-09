@@ -18,7 +18,6 @@ import com.motopulse.app.domain.Component;
 import com.motopulse.app.domain.HealthEstimate;
 import com.motopulse.app.domain.HealthInput;
 import com.motopulse.app.domain.HealthJson;
-import com.motopulse.app.domain.ServiceDistance;
 import com.motopulse.app.domain.TripStatus;
 import com.motopulse.app.util.Constants;
 
@@ -56,7 +55,7 @@ public final class HealthRepository {
         if (instance == null) {
             Context application = context.getApplicationContext();
             instance = new HealthRepository(application, MotoPulseDatabase.getInstance(application),
-                    new GeminiHealthClient()::estimate);
+                    GeminiHealthClient.INSTANCE::estimate);
         }
         return instance;
     }
@@ -143,21 +142,8 @@ public final class HealthRepository {
             Trip trip = database.tripDao().loadTrip(id);
             Motorcycle motorcycle = database.garageDao().loadMotorcycle(Motorcycle.ACTIVE_ID);
             return trip == null || trip.status != TripStatus.FINISHED || motorcycle == null
-                    ? null : input(trip, motorcycle);
+                    ? null : MotorcycleContext.input(database, trip, motorcycle);
         });
-    }
-
-    private HealthInput input(Trip trip, Motorcycle motorcycle) {
-        Map<Component, HealthInput.Usage> components = new EnumMap<>(Component.class);
-        for (Component component : Component.values()) {
-            ServiceRecord service = database.garageDao().latestService(component);
-            double distance = ServiceDistance.sinceService(motorcycle.currentOdometerKm,
-                    motorcycle.baseOdometerKm, service == null ? null : service.odometerKm);
-            components.put(component, new HealthInput.Usage(distance,
-                    Constants.serviceIntervalKm(motorcycle.type, component), service == null ? 0 : service.id));
-        }
-        return new HealthInput(motorcycle.name, motorcycle.type, motorcycle.currentOdometerKm,
-                trip.distanceKm, trip.durationSec, trip.avgSpeedKmh, trip.maxSpeedKmh, components);
     }
 
     private void save(long id, HealthInput input, HealthJson.Result result, boolean fallback) {

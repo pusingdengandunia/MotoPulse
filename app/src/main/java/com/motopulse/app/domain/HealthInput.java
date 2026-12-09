@@ -9,6 +9,10 @@ public record HealthInput(String model, MotorcycleType type, double odometerKm, 
     public record Usage(double distanceKm, int intervalKm, long serviceId) {}
 
     public String prompt() {
+        return context(true);
+    }
+
+    public String context(boolean hasTrip) {
         String typeName = switch (type) {
             case AUTOMATIC -> "matic";
             case UNDERBONE -> "bebek";
@@ -16,9 +20,14 @@ public record HealthInput(String model, MotorcycleType type, double odometerKm, 
         };
         StringBuilder text = new StringBuilder("Motor: ").append(model.replaceAll("[\\r\\n]", " "))
                 .append(" (").append(typeName).append(")\nOdometer: ").append(number(odometerKm))
-                .append(" km\nTrip ini: ").append(number(tripKm)).append(" km, durasi ")
+                .append(" km");
+        if (hasTrip) {
+            text.append("\nTrip ini: ").append(number(tripKm)).append(" km, durasi ")
                 .append(number(durationSec / 60d)).append(" menit, rata-rata ")
                 .append(number(averageKmh)).append(" km/jam, maks ").append(number(maxKmh)).append(" km/jam");
+        } else {
+            text.append("\nBelum ada trip selesai.");
+        }
         for (Component component : Component.values()) {
             Usage usage = components.get(component);
             text.append('\n').append(name(component)).append(": ").append(number(usage.distanceKm()))

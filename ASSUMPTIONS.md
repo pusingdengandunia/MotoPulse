@@ -39,3 +39,9 @@
 - Perkiraan lokal membulatkan persentase ke integer terdekat dan membatasi sisa jarak ke minimum nol. Saran kondisi ban tetap tampil saat fallback.
 - Hasil analisis per trip disimpan lokal agar Ringkasan Trip bertahan setelah rotasi atau proses ditutup. Pencatatan servis mereset estimasi dan batas notifikasi komponen yang dipilih. Notifikasi yang diblokir Android tidak ditandai sudah terkirim.
 - Gemini 3.8 Flash memakai tingkat penalaran `low` untuk mengurangi latensi dalam batas 10 detik per panggilan.
+
+## Fase 7 — Chatbot
+
+- Riwayat berada di ViewModel Activity selama sesi, termasuk saat berpindah tab atau rotasi. Permintaan mengirim paling banyak 10 pesan terakhir termasuk pertanyaan terbaru. Awal riwayat yang terpotong dimulai dari pesan pengguna.
+- Chat terkunci selama trip dimulai, aktif, dijeda, atau belum dipulihkan. Tanpa profil atau trip selesai, konteks menyebut data yang belum tersedia.
+- Chat memakai keluaran teks biasa. Instruksi membatasi topik ke sepeda motor dan meminta rujukan ke bengkel resmi untuk masalah berisiko. Aplikasi menambahkan rujukan untuk istilah terkait yang dikenali. Chat memakai REST, model, dan batas 10 detik dari klien Fase 6.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mechanic_chip_radius">24dp</dimen>
+    <dimen name="mechanic_outline">1dp</dimen>
+    <dimen name="mechanic_bubble_gutter">32dp</dimen>
+    <dimen name="mechanic_send_size">56dp</dimen>
+    <dimen name="mechanic_suggestion_height">40dp</dimen>
+</resources>

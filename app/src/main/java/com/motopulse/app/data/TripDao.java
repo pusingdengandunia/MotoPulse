@@ -18,6 +18,12 @@ public interface TripDao {
     @Query("SELECT * FROM trips WHERE status = 'FINISHED' ORDER BY startTime DESC, id DESC")
     LiveData<List<Trip>> observeTrips();
 
+    @Query("SELECT * FROM trips WHERE status = 'FINISHED' ORDER BY startTime DESC, id DESC LIMIT 1")
+    LiveData<Trip> observeLatestFinished();
+
+    @Query("SELECT * FROM trips WHERE status = 'FINISHED' ORDER BY startTime DESC, id DESC LIMIT 1")
+    Trip loadLatestFinished();
+
     @Query("SELECT * FROM trips WHERE id = :id")
     Trip loadTrip(long id);
 

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorTopBar"
+        android:padding="@dimen/space_md"
+        android:text="@string/mechanic_title"
+        android:textAppearance="@style/TextAppearance.MotoPulse.Title" />
+
+    <View style="@style/Widget.MotoPulse.Divider" />
+
+    <TextView
+        android:id="@+id/context_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/space_md"
+        android:layout_marginTop="@dimen/space_md"
+        android:background="@drawable/mechanic_context_chip"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingVertical="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/thread"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/weighted_axis"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingTop="@dimen/space_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/messages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/mechanic_loading"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Caption"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/error_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/mechanic_error"
+                    android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/retry"
+                    style="@style/Widget.MotoPulse.SecondaryButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mechanic_retry" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View style="@style/Widget.MotoPulse.Divider" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingVertical="@dimen/space_sm"
+        android:text="@string/mechanic_disclaimer"
+        android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+
+    <TextView
+        android:id="@+id/lock_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingBottom="@dimen/space_sm"
+        android:text="@string/mechanic_locked"
+        android:textAppearance="@style/TextAppearance.MotoPulse.Body"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/composer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingBottom="@dimen/space_sm"
+        android:visibility="gone">
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="@dimen/space_sm"
+            app:chipSpacingVertical="@dimen/space_xs">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/brebet"
+                style="@style/Widget.MotoPulse.MechanicSuggestion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mechanic_brebet" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/brakes"
+                style="@style/Widget.MotoPulse.MechanicSuggestion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mechanic_brakes" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/oil"
+                style="@style/Widget.MotoPulse.MechanicSuggestion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mechanic_oil" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="@dimen/weighted_axis"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/mechanic_hint"
+                app:boxBackgroundColor="@color/colorSurface">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionSend"
+                    android:inputType="textCapSentences"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/send"
+                style="@style/Widget.MotoPulse.PrimaryButton"
+                android:layout_width="@dimen/mechanic_send_size"
+                android:layout_height="@dimen/mechanic_send_size"
+                android:layout_marginStart="@dimen/space_sm"
+                android:contentDescription="@string/mechanic_send"
+                android:padding="@dimen/weighted_axis"
+                app:icon="@drawable/ic_mechanic_send"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/weighted_axis"
+                app:iconTint="@color/colorOnAccent" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

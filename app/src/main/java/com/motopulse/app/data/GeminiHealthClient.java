@@ -5,11 +5,14 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.motopulse.app.BuildConfig;
+import com.motopulse.app.domain.ChatMessage;
+import com.motopulse.app.domain.ChatReply;
 import com.motopulse.app.domain.HealthInput;
 import com.motopulse.app.domain.HealthJson;
 import com.motopulse.app.util.Constants;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.MediaType;
@@ -19,6 +22,10 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 final class GeminiHealthClient {
+    static final GeminiHealthClient INSTANCE = new GeminiHealthClient();
+
+    private GeminiHealthClient() {}
+
     private final OkHttpClient client = new OkHttpClient.Builder()
             .callTimeout(Constants.GEMINI_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
             .followRedirects(false)
@@ -26,30 +33,101 @@ final class GeminiHealthClient {
             .build();
 
     HealthJson.Result estimate(HealthInput input) throws IOException {
-        if (BuildConfig.GEMINI_API_KEY.trim().isEmpty()) {
-            throw new IOException("Gemini key unavailable");
-        }
-        Request request = new Request.Builder()
-                .url(Constants.GEMINI_MODELS_URL + Constants.GEMINI_MODEL + ":generateContent")
-                .header("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
-                .post(RequestBody.create(body(input), MediaType.get(Constants.GEMINI_RESPONSE_MIME_TYPE)))
-                .build();
+        Request request = request(body(input));
         for (int attempt = 0; ; attempt++) {
-            String responseText;
-            try (Response response = client.newCall(request).execute()) {
-                if (!response.isSuccessful() || response.body() == null) {
-                    throw new IOException("Gemini request unsuccessful");
-                }
-                responseText = response.body().string();
-            }
+            String response = execute(request).body();
             try {
-                return HealthJson.parse(answer(responseText), input);
+                return HealthJson.parse(answer(response), input);
             } catch (IOException exception) {
                 if (attempt >= Constants.GEMINI_MAX_JSON_RETRIES) {
                     throw exception;
                 }
             }
         }
+    }
+
+    ChatReply chat(String instruction, List<ChatMessage> history) throws IOException {
+        String payload;
+        try {
+            payload = chatBody(instruction, history);
+        } catch (IllegalArgumentException exception) {
+            throw new GeminiRequestException(0, GeminiRequestException.Kind.INVALID_REQUEST);
+        }
+        GeminiResponse response = execute(request(payload));
+        try {
+            return ChatReply.parse(answer(response.body()));
+        } catch (IOException exception) {
+            throw new GeminiRequestException(response.code(), GeminiRequestException.Kind.INVALID_RESPONSE);
+        }
+    }
+
+    private static Request request(String body) throws IOException {
+        if (BuildConfig.GEMINI_API_KEY.trim().isEmpty()) {
+            throw new GeminiRequestException(0, GeminiRequestException.Kind.ACCESS);
+        }
+        return new Request.Builder()
+                .url(Constants.GEMINI_MODELS_URL + Constants.GEMINI_MODEL + ":generateContent")
+                .header("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
+                .post(RequestBody.create(body, MediaType.get(Constants.GEMINI_RESPONSE_MIME_TYPE)))
+                .build();
+    }
+
+    private GeminiResponse execute(Request request) throws IOException {
+        int code = 0;
+        try (Response response = client.newCall(request).execute()) {
+            code = response.code();
+            if (!response.isSuccessful()) {
+                throw GeminiRequestException.fromHttp(code);
+            }
+            if (response.body() == null) {
+                throw new GeminiRequestException(code, GeminiRequestException.Kind.INVALID_RESPONSE);
+            }
+            return new GeminiResponse(code, response.body().string());
+        } catch (java.io.InterruptedIOException exception) {
+            throw new GeminiRequestException(code, GeminiRequestException.Kind.TIMEOUT);
+        } catch (GeminiRequestException exception) {
+            throw exception;
+        } catch (IOException exception) {
+            throw new GeminiRequestException(code, GeminiRequestException.Kind.CONNECTION);
+        }
+    }
+
+    private record GeminiResponse(int code, String body) {}
+
+    static String chatBody(String instruction, List<ChatMessage> history) {
+        if (instruction == null || instruction.trim().isEmpty()) {
+            throw new IllegalArgumentException("Missing system instruction");
+        }
+        JsonObject root = new JsonObject();
+        root.add("systemInstruction", content(instruction));
+        JsonArray contents = new JsonArray();
+        String previousRole = "";
+        int start = Math.max(0, history.size() - Constants.GEMINI_CHAT_MESSAGE_LIMIT);
+        for (int index = start; index < history.size(); index++) {
+            ChatMessage message = history.get(index);
+            if (message == null || message.text() == null || message.text().trim().isEmpty()) {
+                continue;
+            }
+            String role = message.fromUser() ? "user" : "model";
+            if (contents.isEmpty() && !message.fromUser()) {
+                continue;
+            }
+            JsonObject entry = content(message.text().trim());
+            if (role.equals(previousRole)) {
+                contents.get(contents.size() - 1).getAsJsonObject()
+                        .getAsJsonArray("parts").addAll(entry.getAsJsonArray("parts"));
+            } else {
+                entry.addProperty("role", role);
+                contents.add(entry);
+                previousRole = role;
+            }
+        }
+        if (!"user".equals(previousRole)) {
+            throw new IllegalArgumentException("Expected a final user message");
+        }
+        root.add("contents", contents);
+        root.add("generationConfig", generationConfig(Constants.GEMINI_CHAT_RESPONSE_MIME_TYPE));
+        return root.toString();
     }
 
     private static String body(HealthInput input) {
@@ -62,14 +140,18 @@ final class GeminiHealthClient {
         user.addProperty("role", "user");
         contents.add(user);
         root.add("contents", contents);
+        root.add("generationConfig", generationConfig(Constants.GEMINI_RESPONSE_MIME_TYPE));
+        return root.toString();
+    }
+
+    private static JsonObject generationConfig(String responseMimeType) {
         JsonObject config = new JsonObject();
         config.addProperty("temperature", Constants.GEMINI_TEMPERATURE);
-        config.addProperty("responseMimeType", Constants.GEMINI_RESPONSE_MIME_TYPE);
+        config.addProperty("responseMimeType", responseMimeType);
         JsonObject thinking = new JsonObject();
         thinking.addProperty("thinkingLevel", Constants.GEMINI_THINKING_LEVEL);
         config.add("thinkingConfig", thinking);
-        root.add("generationConfig", config);
-        return root.toString();
+        return config;
     }
 
     private static JsonObject content(String text) {

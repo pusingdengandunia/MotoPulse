@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mechanic_title">Mekanik AI</string>
+    <string name="mechanic_you">Anda</string>
+    <string name="mechanic_context">%1$s • %2$s • %3$s</string>
+    <string name="mechanic_no_profile">Profil motor belum diisi</string>
+    <string name="mechanic_no_trip">Belum ada perjalanan</string>
+    <string name="mechanic_latest_trip">Trip terakhir %1$s</string>
+    <string name="mechanic_brebet">Kenapa motor brebet?</string>
+    <string name="mechanic_brakes">Kapan ganti kampas rem?</string>
+    <string name="mechanic_oil">Oli apa yang cocok?</string>
+    <string name="mechanic_hint">Tanya gejala atau jadwal servis…</string>
+    <string name="mechanic_send">Kirim pertanyaan ke Mekanik AI</string>
+    <string name="mechanic_loading">Mekanik AI sedang menjawab…</string>
+    <string name="mechanic_error">Mekanik AI belum bisa menjawab. Silakan coba lagi sebentar.</string>
+    <string name="mechanic_error_quota">Batas penggunaan Mekanik AI tercapai. Tunggu sebentar sebelum mencoba lagi.</string>
+    <string name="mechanic_error_timeout">Jawaban Mekanik AI terlalu lama. Silakan coba lagi.</string>
+    <string name="mechanic_error_connection">Mekanik AI belum bisa terhubung. Periksa koneksi lalu coba lagi.</string>
+    <string name="mechanic_error_access">Layanan Mekanik AI sedang tidak dapat diakses. Silakan coba lagi nanti.</string>
+    <string name="mechanic_retry">Coba Lagi</string>
+    <string name="mechanic_locked">Chat tersedia setelah perjalanan selesai.</string>
+    <string name="mechanic_disclaimer">Saran AI bersifat perkiraan, bukan pengganti pemeriksaan mekanik.</string>
+    <string name="mechanic_workshop">Untuk masalah terkait, periksakan motor ke bengkel resmi.</string>
+</resources>
