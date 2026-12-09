@@ -1,0 +1,30 @@
+# Secret dan konfigurasi lokal (WAJIB)
+local.properties
+*.keystore
+*.jks
+keystore.properties
+
+# Build output
+*.apk
+*.aab
+*.ap_
+*.dex
+bin/
+gen/
+out/
+build/
+app/build/
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio dan IDE
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Log dan berkas sementara
+*.log
+*.tmp
