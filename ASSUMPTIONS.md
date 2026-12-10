@@ -52,3 +52,7 @@
 - Tema Otomatis mengikuti sistem saat proses baru dimulai sampai ada pembacaan stabil. Keputusan sensor terakhir bertahan di memori selama proses hidup, termasuk ketika tema membuat Activity dan peta dibuat ulang.
 - Selama proximity tertutup pada trip aktif, sensor cahaya dihentikan sejak penundaan Mode Saku dimulai agar penutupan saku tidak memicu tema. Hitungan cahaya dimulai lagi setelah sensor terbuka.
 - Perangkat tanpa sensor cahaya memakai tema sistem untuk pilihan Otomatis. Perangkat tanpa sensor proximity melewati Mode Saku. Posisi dan peredupan layar tetap bergantung pada respons perangkat.
+
+## Ikon launcher
+
+- Nilai hex langsung diizinkan khusus pada resource ikon launcher karena ikon ini berdiri sendiri dari tema aplikasi. Larangan hex langsung di layout dan kode layar tetap berlaku.
