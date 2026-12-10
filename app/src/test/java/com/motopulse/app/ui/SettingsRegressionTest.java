@@ -89,6 +89,11 @@ public final class SettingsRegressionTest {
             MainActivity original = activity.get();
             var host = (NavHostFragment) original.getSupportFragmentManager().findFragmentById(R.id.nav_host);
             assertNotNull(host);
+            assertEquals(R.id.loginFragment, host.getNavController().getCurrentDestination().getId());
+            assertNotNull(original.findViewById(R.id.continue_as_guest));
+            original.findViewById(R.id.continue_as_guest).performClick();
+            host.getChildFragmentManager().executePendingTransactions();
+            assertEquals(R.id.mainNavigation, host.getNavController().getGraph().getId());
             host.getNavController().navigate(R.id.settingsFragment);
             host.getChildFragmentManager().executePendingTransactions();
             var dark = original.findViewById(R.id.theme_dark);

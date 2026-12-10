@@ -14,7 +14,7 @@
     <string name="settings_switch_off">Nonaktif</string>
     <string name="settings_pocket_description">Redupkan dan kunci layar saat ponsel tertutup selama perjalanan.</string>
     <string name="settings_account">Akun</string>
-    <string name="settings_account_placeholder">Pengaturan akun belum tersedia</string>
+    <string name="settings_guest">Tamu</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi aplikasi</string>
 </resources>

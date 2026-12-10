@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_tagline">Pantau motor, jaga performa</string>
+    <string name="login_continue_guest">Lanjut tanpa akun</string>
+    <string name="privacy_local_title">Data yang disimpan di perangkat</string>
+    <string name="privacy_local_body">Pilihan tamu, profil motor, catatan perjalanan termasuk rute GPS, dan riwayat servis disimpan di ponsel Anda.</string>
+    <string name="privacy_ai_title">Data yang dikirim ke AI</string>
+    <string name="privacy_ai_body">Data kendaraan dan perjalanan yang dikirim ke Gemini hanya ringkasan jarak dan metrik trip serta data motor, seperti model, odometer, dan jarak sejak servis. Aplikasi tidak menyertakan koordinat GPS atau rute perjalanan. Jika Anda mengirim pertanyaan ke Mekanik AI, teks pertanyaan dan riwayat chat sesi juga dikirim untuk menjawabnya.</string>
+    <string name="privacy_permissions_title">Izin yang digunakan</string>
+    <string name="privacy_permissions_body">Izin lokasi digunakan di Tracking untuk menampilkan posisi dan menghitung jarak serta kecepatan saat merekam. Layanan lokasi latar depan memungkinkan perekaman tetap berjalan saat layar mati. Izin notifikasi digunakan untuk kontrol perekaman dan pengingat servis. Akses internet digunakan untuk memuat peta dan menghubungi Gemini.</string>
+</resources>

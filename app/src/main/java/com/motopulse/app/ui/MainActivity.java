@@ -27,6 +27,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.motopulse.app.R;
 import com.motopulse.app.data.MotoPulseDatabase;
+import com.motopulse.app.data.GuestSession;
 import com.motopulse.app.data.Trip;
 import com.motopulse.app.service.TripRuntime;
 import com.motopulse.app.databinding.ActivityMainBinding;
@@ -35,6 +36,7 @@ import java.util.Locale;
 
 public final class MainActivity extends AppCompatActivity {
     private NavController tripNavigation;
+    private GuestSession guestSession;
     private Trip unfinishedTrip;
     private long offeredRecoveryId;
     private AlertDialog recoveryDialog;
@@ -90,6 +92,9 @@ public final class MainActivity extends AppCompatActivity {
         }
         NavController controller = host.getNavController();
         tripNavigation = controller;
+        guestSession = new GuestSession(this);
+        controller.setGraph(guestSession.isAccepted()
+                ? R.navigation.main_navigation : R.navigation.guest_navigation);
         NavigationUI.setupWithNavController(binding.bottomNavigation, controller);
         controller.addOnDestinationChangedListener((ignored, destination, args) -> {
             int id = destination.getId();
@@ -221,8 +226,18 @@ public final class MainActivity extends AppCompatActivity {
         });
     }
 
+    void continueAsGuest() {
+        if (tripNavigation.getGraph().getId() != R.id.guestNavigation) {
+            return;
+        }
+        guestSession.accept();
+        tripNavigation.setGraph(R.navigation.main_navigation);
+        showPendingSummary();
+        offerTripRecovery(false);
+    }
+
     boolean offerTripRecovery(boolean explicit) {
-        if (unfinishedTrip == null || TripRuntime.isEngaged()
+        if (!guestSession.isAccepted() || unfinishedTrip == null || TripRuntime.isEngaged()
                 || isFinishing() || getSupportFragmentManager().isStateSaved()
                 || (tripNavigation.getCurrentDestination() != null
                         && tripNavigation.getCurrentDestination().getId() == R.id.tripSummaryFragment)
@@ -265,7 +280,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private void showPendingSummary() {
         TripRuntime.Summary summary = TripRuntime.summary().getValue();
-        if (summary == null || tripNavigation == null
+        if (summary == null || tripNavigation == null || !guestSession.isAccepted()
                 || !getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)
                 || getSupportFragmentManager().isStateSaved()) {
             return;

@@ -48,6 +48,7 @@ public final class SettingsFragment extends Fragment {
         binding.pocketModeSwitch.setOnCheckedChangeListener((button, enabled) ->
                 ThemePreferences.setPocketModeEnabled(requireContext(), enabled));
         binding.settingsVersion.setText(BuildConfig.VERSION_NAME);
+        binding.privacyButton.setOnClickListener(button -> nav.navigate(R.id.privacyFragment));
 
         binding.foundationTools.inflateMenu(R.menu.foundation_tools);
         if (binding.foundationTools.getMenu().size() > 0) {

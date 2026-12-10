@@ -56,3 +56,7 @@
 ## Ikon launcher
 
 - Nilai hex langsung diizinkan khusus pada resource ikon launcher karena ikon ini berdiri sendiri dari tema aplikasi. Larangan hex langsung di layout dan kode layar tetap berlaku.
+
+## Sesi tamu dan privasi
+
+- Login Google ditunda sebagai pengembangan lanjutan. Mode tamu adalah satu-satunya mode. Pilihan disimpan di perangkat dan profil motor yang sudah ada tetap digunakan.

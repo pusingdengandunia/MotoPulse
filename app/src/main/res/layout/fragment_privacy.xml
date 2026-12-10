@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include android:id="@+id/top_bar" layout="@layout/top_bar" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="@dimen/weighted_axis"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="@dimen/space_md"
+            android:paddingVertical="@dimen/space_lg">
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityHeading="true" android:text="@string/privacy_local_title"
+                android:fontFamily="@font/barlow_bold"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/privacy_local_body" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+            <View style="@style/Widget.MotoPulse.Divider"
+                android:layout_marginVertical="@dimen/space_lg" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityHeading="true" android:text="@string/privacy_ai_title"
+                android:fontFamily="@font/barlow_bold"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/privacy_ai_body" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+            <View style="@style/Widget.MotoPulse.Divider"
+                android:layout_marginVertical="@dimen/space_lg" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityHeading="true" android:text="@string/privacy_permissions_title"
+                android:fontFamily="@font/barlow_bold"
+                android:textAppearance="@style/TextAppearance.MotoPulse.Body" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/privacy_permissions_body" android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.MotoPulse.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="@dimen/space_md" android:text="@string/mechanic_disclaimer"
+                    android:textAppearance="@style/TextAppearance.MotoPulse.Caption" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

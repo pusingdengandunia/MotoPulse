@@ -17,10 +17,8 @@
         android:name="com.motopulse.app.ui.MotorcycleProfileFragment" android:label="@string/create_profile">
         <argument android:name="editProfile" app:argType="boolean" android:defaultValue="false" />
     </fragment>
-    <fragment android:id="@+id/loginFragment"
-        android:name="com.motopulse.app.ui.PlaceholderFragment" android:label="@string/login" />
     <fragment android:id="@+id/privacyFragment"
-        android:name="com.motopulse.app.ui.PlaceholderFragment" android:label="@string/privacy" />
+        android:name="com.motopulse.app.ui.PrivacyFragment" android:label="@string/privacy" />
     <fragment android:id="@+id/tripSummaryFragment"
         android:name="com.motopulse.app.ui.TripOverviewFragment" android:label="@string/trip_summary">
         <argument android:name="tripId" app:argType="long" />

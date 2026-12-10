@@ -14,6 +14,7 @@ import android.os.SystemClock;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.tasks.Tasks;
+import com.motopulse.app.data.GuestSession;
 import com.motopulse.app.data.MotoPulseDatabase;
 import com.motopulse.app.data.Motorcycle;
 import com.motopulse.app.data.Trip;
@@ -56,6 +57,7 @@ public final class TripScenarioInstrumentation extends Instrumentation {
                     "An existing motor and no unfinished trip are required");
             fused = LocationServices.getFusedLocationProviderClient(getTargetContext());
             Tasks.await(fused.setMockMode(true), 10, TimeUnit.SECONDS);
+            new GuestSession(getTargetContext()).accept();
             startActivitySync(new Intent(getTargetContext(), MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();
